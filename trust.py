@@ -201,7 +201,7 @@ def methodology(b, spec, results):
 <p>Found a wrong number? <a href="{b.error_mailto(f"{b.BASE}/methodology.html", "Methodology")}">Send it with the page, what you entered and the source you compared with</a>. Corrections are listed in the <a href="{{rel}}changelog.html">changelog</a>.</p></section>
 {sections}
 <section><h2>Sources of the refrigerant PT charts</h2>
-<div class="tablewrap"><table class="wraps"><thead><tr><th>Source</th><th>Refrigerants</th></tr></thead><tbody>{pt_rows}</tbody></table></div>
+<div tabindex="0" class="tablewrap"><table class="wraps"><thead><tr><th>Source</th><th>Refrigerants</th></tr></thead><tbody>{pt_rows}</tbody></table></div>
 <p class="note">Arkema and Bryant/Carrier documents were retrieved on 25 October 2026; Chemours Opteon&trade; YF and the NIST Chemistry WebBook on 26 October 2026. The tables can be downloaded as <a href="{{rel}}hvac/refrigerant-pt-data.html">CSV and JSON files</a>.</p></section>
 """
     b.shell("methodology.html", "Methodology and sources of the Dre Dev calculators",
@@ -231,7 +231,7 @@ def verification(b, spec, results):
                      f'<td><b>{e(r["text"])}</b></td><td>{allowed}</td></tr>')
         blocks += f"""
 <section><h2><a href="{{rel}}{calc["page"]}">{e(calc["name"])}</a></h2>
-<div class="tablewrap"><table class="wraps"><thead><tr><th>Example</th><th>The source says</th><th>The calculator answers</th><th>Allowed difference</th></tr></thead>
+<div tabindex="0" class="tablewrap"><table class="wraps"><thead><tr><th>Example</th><th>The source says</th><th>The calculator answers</th><th>Allowed difference</th></tr></thead>
 <tbody>{rows}</tbody></table></div></section>"""
     sources = "".join(f"<li>{e(spec['sources'][s])}</li>" for s in used)
     body = f"""
@@ -258,7 +258,7 @@ def changelog(b):
 <div class="hero"><div class="eyebrow">What changed and when</div>
 <h1>Changelog</h1>
 <p class="lead">New calculators, changed formulas and corrected mistakes, newest first. A correction says what was wrong and for how long.</p></div>
-<div class="tablewrap"><table class="wraps"><thead><tr><th>Date</th><th>Kind</th><th>What changed</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div tabindex="0" class="tablewrap"><table class="wraps"><thead><tr><th>Date</th><th>Kind</th><th>What changed</th></tr></thead><tbody>{rows}</tbody></table></div>
 <section class="prose"><p>Found something wrong? <a href="{b.error_mailto(f"{b.BASE}/changelog.html", "Changelog")}">Tell me</a>: the page, what you entered, what it showed and the source you compared with. Confirmed mistakes are fixed and listed here.</p></section>
 """
     b.shell("changelog.html", "Changelog of the Dre Dev calculators: new tools and corrections",

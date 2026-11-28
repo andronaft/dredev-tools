@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://zhukovskyi.space/calculators/electrical/dc-wire-size-calculator.html">
 <base target="_blank">
-<link rel="stylesheet" href="../../assets/style.css?v=fa90e2f0">
-<link rel="stylesheet" href="../../assets/calc-more.css?v=08ebee9b">
+<link rel="stylesheet" href="../../assets/style.css?v=f6c097ea">
+<link rel="stylesheet" href="../../assets/calc-more.css?v=0b8c7b37">
 </head>
 <body class="t-elec embed" data-calc="cable-uk">
 <main class="wrap">
@@ -20,7 +20,7 @@
 <div><label for="ic-w">Потужність інвертора <small>(Вт, найбільше навантаження)</small></label><input id="ic-w" inputmode="decimal" value="1000"></div>
 <div><label for="ic-eff">ККД інвертора <small>(%)</small></label><input id="ic-eff" inputmode="decimal" value="85"></div>
 <div><label for="ic-len">Довжина кабелю <small>(м, в один бік)</small></label><input id="ic-len" inputmode="decimal" value="1.5"></div>
-<div class="full"><label>Допустиме падіння напруги</label><div class="seg" id="ic-limit" role="group" aria-label="Допустиме падіння напруги"><button data-v="1" aria-pressed="false">1 %</button><button data-v="2" aria-pressed="true">2 %</button><button data-v="3" aria-pressed="false">3 %</button></div></div>
+<div class="full"><label id="ic-limit-label">Допустиме падіння напруги</label><div class="seg" id="ic-limit" role="group" aria-labelledby="ic-limit-label"><button data-v="1" aria-pressed="false">1 %</button><button data-v="2" aria-pressed="true">2 %</button><button data-v="3" aria-pressed="false">3 %</button></div></div>
 </div><div class="result" aria-live="polite"><div class="eyebrow">Переріз кабелю</div><div class="big" id="ic-size">–</div>
 <div class="rows"><div><span>Струм з АКБ</span><span id="ic-amps">–</span></div>
 <div><span id="ic-limit-label">Найменший переріз для падіння ≤ 2 %</span><span id="ic-bydrop">–</span></div>
@@ -31,6 +31,7 @@
 <p class="note">Мідь, ізоляція ПВХ 70 °C, повітря 30 °C. Запобіжник між АКБ і інвертором, нагрів у пучку і пускові струми не перевіряються.</p></div></div>
 <p class="powered">Калькулятор: <a href="https://zhukovskyi.space/calculators/electrical/dc-wire-size-calculator.html" target="_blank" rel="noopener">Dre Dev Tools</a></p>
 </main>
+<script src="../../assets/a11y.js?v=a3e56e1b" defer></script>
 <script src="../../assets/embed-uk.js?v=a2b83cc6"></script>
 </body>
 </html>

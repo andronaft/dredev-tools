@@ -244,7 +244,7 @@ def build_shift(key):
             ("Does the calendar show my pay?",
              "No, only the shifts and hours. The ShiftWise app adds your hourly rate, night and weekend rates and overtime, and estimates gross pay for each pay period."),
         ], "t-lid", ("shiftwise", f"shift-{slug}", SHIFT_PITCH), "shift", form, result, f"{name} by the numbers",
-        note='<section class="card" style="margin-top:20px"><h2>Your next 12 weeks</h2><div class="tablewrap" style="border:0" id="s-cal"></div>'
+        note='<section class="card" style="margin-top:20px"><h2>Your next 12 weeks</h2><div tabindex="0" class="tablewrap" style="border:0" id="s-cal"></div>'
              '<p class="legend"><span><i style="background:#fde9c4"></i>day shift</span><span><i style="background:#fbd5d0"></i>afternoon</span>'
              '<span><i style="background:#d9d9f7"></i>night</span><span>plain = day off</span></p></section>',
         data={"cycle": "".join(cycle), "names": NAMES}, extra=c.related("Other shift patterns", others + [(REST_PAGE, "Rest between shifts and public holidays")]))

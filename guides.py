@@ -28,7 +28,7 @@ def table(caption, head, rows, note=""):
     th = "".join(f"<th>{h}</th>" for h in head)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     n = f'<p class="note">{note}</p>' if note else ""
-    return f'<h3>{caption}</h3><div class="tablewrap"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>{n}'
+    return f'<h3>{caption}</h3><div tabindex="0" class="tablewrap"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>{n}'
 
 
 def example(title, steps, result):

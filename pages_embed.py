@@ -108,7 +108,7 @@ CABLE_UK_CARD = """<div class="calc card"><div class="fields">
 <div><label for="ic-w">Потужність інвертора <small>(Вт, найбільше навантаження)</small></label><input id="ic-w" inputmode="decimal" value="1000"></div>
 <div><label for="ic-eff">ККД інвертора <small>(%)</small></label><input id="ic-eff" inputmode="decimal" value="85"></div>
 <div><label for="ic-len">Довжина кабелю <small>(м, в один бік)</small></label><input id="ic-len" inputmode="decimal" value="1.5"></div>
-<div class="full"><label>Допустиме падіння напруги</label><div class="seg" id="ic-limit" role="group" aria-label="Допустиме падіння напруги"><button data-v="1" aria-pressed="false">1 %</button><button data-v="2" aria-pressed="true">2 %</button><button data-v="3" aria-pressed="false">3 %</button></div></div>
+<div class="full"><label id="ic-limit-label">Допустиме падіння напруги</label><div class="seg" id="ic-limit" role="group" aria-labelledby="ic-limit-label"><button data-v="1" aria-pressed="false">1 %</button><button data-v="2" aria-pressed="true">2 %</button><button data-v="3" aria-pressed="false">3 %</button></div></div>
 </div><div class="result" aria-live="polite"><div class="eyebrow">Переріз кабелю</div><div class="big" id="ic-size">–</div>
 <div class="rows"><div><span>Струм з АКБ</span><span id="ic-amps">–</span></div>
 <div><span id="ic-limit-label">Найменший переріз для падіння ≤ 2 %</span><span id="ic-bydrop">–</span></div>

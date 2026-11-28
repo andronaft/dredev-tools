@@ -45,7 +45,9 @@
 .embed-item iframe { border: 1px solid var(--line); border-radius: var(--radius); width: 100%; max-width: 720px; display: block; margin: 10px 0; }
 
 /* bare calculators inside an iframe on another site */
-body.embed { background: transparent; }
+/* An opaque background: the iframe follows the reader's light or dark setting, the host page may not, and light text
+   on a host's white page would be unreadable (WCAG 1.4.3). */
+body.embed { background: var(--bg); }
 body.embed main.wrap { padding: 12px; max-width: 760px; }
 body.embed .embed-title { font-size: 20px; margin: 0 0 12px; }
 body.embed .powered { font-size: 13px; color: var(--muted); margin: 10px 2px 0; text-align: right; }
