@@ -465,11 +465,13 @@ DISCLAIMER_UK = ("Лише для довідки. Результат залеж�
 CHROME = {
     "en": {"apps": "Apps", "tools": "Free tools", "blog": "Blog", "about": "About", "method": "Methodology and sources",
            "checked": "Checked examples", "changes": "Changelog", "error": "Found an error? Tell me", "methodology": "Methodology",
-           "privacy": "Privacy", "tester": "Become a tester", "by": "apps and free tools by", "cookies": "No account, no tracking cookies."},
+           "privacy": "Privacy", "tester": "Become a tester", "by": "apps and free tools by", "cookies": "No account, no tracking cookies.",
+           "skip": "Skip to content", "a11y": "Accessibility", "og_alt": "Dre Dev Tools: free calculators for the trades. HVAC, electrical, coatings, pool, baking, soap"},
     "uk": {"apps": "Застосунки", "tools": "Безкоштовні інструменти", "blog": "Блог", "about": "Про автора",
            "method": "Методика і джерела (англ.)", "checked": "Перевірені приклади (англ.)", "changes": "Журнал змін (англ.)",
            "error": "Знайшли помилку? Напишіть мені", "methodology": "Методика", "privacy": "Конфіденційність",
-           "tester": "Стати тестером", "by": "застосунки й безкоштовні інструменти від", "cookies": "Без акаунта і без cookie для стеження."},
+           "tester": "Стати тестером", "by": "застосунки й безкоштовні інструменти від", "cookies": "Без акаунта і без cookie для стеження.",
+           "skip": "Перейти до змісту", "a11y": "Доступність", "og_alt": "Dre Dev Tools: безкоштовні калькулятори для майстрів. HVAC, електрика, покриття, басейн, випічка, мило"},
 }
 
 
@@ -523,9 +525,30 @@ def guide_line(path, body):
     return body.replace('<section class="related">', line + '\n<section class="related">', 1)
 
 
+def even_headings(html_text):
+    """No skipped heading levels (a card's h3 straight under the page's h1 becomes an h2): screen reader users move
+    through a page by its headings, and a gap reads like a missing section. CSS styles .card h2 and .promo h2 alike."""
+    out, prev, stack = [], 0, []
+    for part in re.split(r"(</?h[1-6]\b)", html_text):
+        m = re.fullmatch(r"<(/?)h([1-6])", part)
+        if not m:
+            out.append(part)
+            continue
+        if m.group(1):
+            out.append(f"</h{stack.pop() if stack else m.group(2)}")
+            continue
+        level = int(m.group(2))
+        if prev and level > prev + 1:
+            level = prev + 1
+        stack.append(level)
+        prev = level
+        out.append(f"<h{level}")
+    return "".join(out)
+
+
 def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="", lang="en", canonical=None, alternates=None):
     """[alternates]: (hreflang, url) pairs for the same page in other languages, x-default included."""
-    body = guide_line(path, body)
+    body = even_headings(guide_line(path, body))
     depth = path.count("/")
     rel = "../" * depth
     home = rel or "./"
@@ -561,7 +584,9 @@ def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="",
 <meta property="og:image" content="{BASE}/{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(t["og_alt"])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="{e(t["og_alt"])}">
 {itunes}<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="{rel}assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f59e0b'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
@@ -569,17 +594,18 @@ def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="",
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "83c899454bcd4d139b58edeea34eaac0"}}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="{theme}"{calc_attr}>
+<a class="skip" href="#main">{t["skip"]}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{home}"><i></i>{e(SITE_NAME)}</a>
 <nav aria-label="Main">
 <a href="{SITE}/apps/">{t["apps"]}</a>
-<a href="{home}" aria-current="page">{t["tools"]}</a>
+<a href="{home}"{' aria-current="page"' if path == "index.html" else ""}>{t["tools"]}</a>
 <a href="{SITE}/blog/" class="hide-sm">{t["blog"]}</a>
 <a href="{ABOUT_URL}">{t["about"]}</a>
 </nav>
 </div>
 <div class="wrap"><nav class="subnav" aria-label="Calculators">{subnav}</nav></div></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 {body}
 {trust_block(path, own, body, title, calc, rel, lang)}
 </main>
@@ -591,12 +617,14 @@ def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="",
 <a href="{home}">{t["tools"]}</a>
 <a href="{rel}methodology.html">{t["methodology"]}</a>
 <a href="{PRIVACY_URL}">{t["privacy"]}</a>
+<a href="{SITE}/accessibility/{"uk/" if lang == "uk" else ""}">{t["a11y"]}</a>
 <a href="{SITE}/testers/">{t["tester"]}</a>
 <a href="{SITE}/blog/">{t["blog"]}</a>
 <a href="https://github.com/andronaft">GitHub</a>
 <a href="mailto:{CFG["support_email"]}">{CFG["support_email"]}</a>
 </nav>
 </div></footer>
+<script src="{rel}assets/a11y.js" defer></script>
 {scripts}
 </body>
 </html>
@@ -683,7 +711,7 @@ def pt_table(r):
         if d:
             cells += fmt_cell(d["psig"][(t - d["startF"]) // 5])
         rows.append(f"<tr><td>{t}</td><td>{(t - 32) * 5 / 9:.1f}</td>{cells}</tr>")
-    return f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    return f'<div tabindex="0" class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
 def chips(current=None):
@@ -901,7 +929,7 @@ def build_more():
         """<div><label for="amps">Load <small>(A)</small></label><input id="amps" inputmode="decimal" value="24"></div>
 <div><label for="wire">Wire type</label><select id="wire"><option value="nmb">NM-B (Romex)</option><option value="thhn" selected>THHN / THWN-2</option><option value="thwn">THW / THWN</option><option value="uf">UF-B</option></select></div>
 <div class="full"><div class="seg" id="cond" role="group" aria-label="Conductor"><button data-v="cu" aria-pressed="true">Copper</button><button data-v="al" aria-pressed="false">Aluminum</button></div></div>
-<div class="full"><label>Continuous load (3 h or more)?</label><div class="seg" id="cont" role="group" aria-label="Continuous load"><button data-v="no" aria-pressed="true">No</button><button data-v="yes" aria-pressed="false">Yes, ×125 %</button></div></div>
+<div class="full"><label id="cont-label">Continuous load (3 h or more)?</label><div class="seg" id="cont" role="group" aria-labelledby="cont-label"><button data-v="no" aria-pressed="true">No</button><button data-v="yes" aria-pressed="false">Yes, ×125 %</button></div></div>
 <div><label for="term">Terminal rating</label><select id="term"><option value="60">60 °C</option><option value="75" selected>75 °C</option></select></div>
 <div><label for="phase">Supply</label><select id="phase"><option value="single">1-phase</option><option value="three">3-phase</option><option value="dc">DC</option></select></div>
 <div><label for="len">Length <small>(ft, one way, optional)</small></label><input id="len" inputmode="decimal" placeholder="e.g. 80"></div>
@@ -949,7 +977,7 @@ def build_more():
 <div><label for="bst">Starter <small>(% of flour)</small></label><input id="bst" inputmode="decimal" value="20"></div>
 <div><label for="bsth">Starter hydration <small>(%)</small></label><input id="bsth" inputmode="decimal" value="100"></div>
 <div><label for="bsalt">Salt <small>(%)</small></label><input id="bsalt" inputmode="decimal" value="2"></div>
-<div class="full"><label>Count the starter's flour and water?</label><div class="seg" id="bcount" role="group" aria-label="Count starter"><button data-v="no" aria-pressed="true">No</button><button data-v="yes" aria-pressed="false">Yes (true hydration)</button></div></div>""",
+<div class="full"><label id="bcount-label">Count the starter's flour and water?</label><div class="seg" id="bcount" role="group" aria-labelledby="bcount-label"><button data-v="no" aria-pressed="true">No</button><button data-v="yes" aria-pressed="false">Yes (true hydration)</button></div></div>""",
         """<div class="eyebrow">Weigh out</div><div class="big" id="b-flour">–</div>
 <div class="rows"><div><span>Water</span><span id="b-water">–</span></div><div><span>Starter</span><span id="b-starter">–</span></div>
 <div><span>Salt</span><span id="b-salt">–</span></div><div><span>Total dough</span><span id="b-total">–</span></div>
@@ -1222,7 +1250,8 @@ def build_hubs():
         if not items:
             continue
         intro = HUB_INTRO.get(label, f"Free {label.lower()} calculators.")
-        lis = "".join(f'<a class="card" href="{{rel}}{p}"><span class="tag">{e(label)}</span><h3>{e(h)}</h3><p>{e(t)}</p></a>' for p, h, t in items)
+        # h2: the cards sit straight under the hub's h1 (no skipped heading level)
+        lis = "".join(f'<a class="card" href="{{rel}}{p}"><span class="tag">{e(label)}</span><h2>{e(h)}</h2><p>{e(t)}</p></a>' for p, h, t in items)
         body = f"""
 {pagekit.crumbs([("Tools", "index.html"), (label, f"{d.name}/index.html")])}
 <div class="hero"><div class="eyebrow">Free {e(label.lower())} tools</div>

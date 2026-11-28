@@ -49,13 +49,13 @@ def printbar(label="Print this chart"):
 def table(head, rows, cls=""):
     th = "".join(f"<th>{h}</th>" for h in head)
     body = "".join("<tr>" + "".join(c if c.startswith("<td") else f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f'<div class="tablewrap {cls}"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+    return f'<div tabindex="0" class="tablewrap {cls}"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def facts(rows):
     """Two-column fact sheet: [(label, value html, source html or "")]."""
     body = "".join(f'<tr><th scope="row">{l}</th><td>{v}{f"<small>{s}</small>" if s else ""}</td></tr>' for l, v, s in rows)
-    return f'<div class="tablewrap facts"><table><tbody>{body}</tbody></table></div>'
+    return f'<div tabindex="0" class="tablewrap facts"><table><tbody>{body}</tbody></table></div>'
 
 
 def related(title, links):

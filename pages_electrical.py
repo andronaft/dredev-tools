@@ -566,7 +566,7 @@ def dc_wire_page(b):
     live = f"""{CSS}
 <section class="guide"><h2>The same power at a higher voltage</h2>
 <p class="muted">Your numbers at one, two and four times the voltage: panels wired in series, or a 24 V or 48 V battery instead of 12 V.</p>
-<div class="tablewrap"><table><thead><tr><th>Voltage</th><th>Current</th><th>Wire size</th><th>Lost in the wire</th></tr></thead><tbody id="dc-higher"></tbody></table></div>
+<div tabindex="0" class="tablewrap"><table><thead><tr><th>Voltage</th><th>Current</th><th>Wire size</th><th>Lost in the wire</th></tr></thead><tbody id="dc-higher"></tbody></table></div>
 <p><label for="dc-url">Link to this result</label> <input id="dc-url" readonly> <button class="btn ghost" id="dc-copy" type="button">Copy link</button></p></section>
 <section class="guide"><h2>DC wire size examples</h2>
 {byline("Computed with the same formula as the voltage drop calculator on this site, set to DC.", DC_WIRE_CHECKED)}
