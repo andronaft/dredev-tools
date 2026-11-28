@@ -153,7 +153,7 @@ def embed_page(name, title, full_path, theme, calc, card, data, page_scripts=Non
 """
     dest = B.OUT / "embed" / f"{sub}{name}.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(doc)
+    dest.write_text(B.even_headings(doc))
 
 
 def embed_copy(name, height, title, full_path, theme, calc, card, page_scripts):

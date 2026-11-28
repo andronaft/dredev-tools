@@ -525,9 +525,30 @@ def guide_line(path, body):
     return body.replace('<section class="related">', line + '\n<section class="related">', 1)
 
 
+def even_headings(html_text):
+    """No skipped heading levels (a card's h3 straight under the page's h1 becomes an h2): screen reader users move
+    through a page by its headings, and a gap reads like a missing section. CSS styles .card h2 and .promo h2 alike."""
+    out, prev, stack = [], 0, []
+    for part in re.split(r"(</?h[1-6]\b)", html_text):
+        m = re.fullmatch(r"<(/?)h([1-6])", part)
+        if not m:
+            out.append(part)
+            continue
+        if m.group(1):
+            out.append(f"</h{stack.pop() if stack else m.group(2)}")
+            continue
+        level = int(m.group(2))
+        if prev and level > prev + 1:
+            level = prev + 1
+        stack.append(level)
+        prev = level
+        out.append(f"<h{level}")
+    return "".join(out)
+
+
 def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="", lang="en", canonical=None, alternates=None):
     """[alternates]: (hreflang, url) pairs for the same page in other languages, x-default included."""
-    body = guide_line(path, body)
+    body = even_headings(guide_line(path, body))
     depth = path.count("/")
     rel = "../" * depth
     home = rel or "./"

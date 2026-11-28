@@ -1017,7 +1017,7 @@ def cmp_page(b, a, c):
         v, sc = f[l]
         return f"<td>{v}{f'<small>{sc}</small>' if sc else ''}</td>"
 
-    side = ('<div tabindex="0" class="tablewrap facts cmp"><table><thead><tr><th></th>'
+    side = ('<div tabindex="0" class="tablewrap facts cmp"><table><thead><tr><td></td>'
             f"<th>{a}</th><th>{c}</th></tr></thead><tbody>"
             + "".join(f'<tr><th scope="row">{l}</th>{cell(fa, l)}{cell(fc, l)}</tr>' for l in labels) + "</tbody></table></div>")
 

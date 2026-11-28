@@ -103,7 +103,7 @@ main:focus { outline: none; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
 a.card { color: inherit; text-decoration: none; display: block; transition: border-color .15s; }
 a.card:hover { border-color: var(--accent); }
-.card h3, .card h2 { margin: 0 0 6px; font-size: 18px; }
+.card h3, .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: normal; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); margin-bottom: 10px; }
 
@@ -137,7 +137,7 @@ input[aria-invalid="true"] { border-color: var(--bad); }
 /* app promo */
 .promo { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--card); border: 2px solid var(--accent); border-radius: var(--radius); padding: 20px; }
 .promo img.icon, .appicon { width: 72px; height: 72px; border-radius: 18px; }
-.promo h3 { margin: 0 0 4px; }
+.promo h3, .promo h2 { margin: 0 0 4px; font-size: 1.17em; }
 .promo p { margin: 0 0 12px; color: var(--muted); }
 @media (max-width: 560px) { .promo { grid-template-columns: 1fr; } }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
