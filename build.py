@@ -466,12 +466,12 @@ CHROME = {
     "en": {"apps": "Apps", "tools": "Free tools", "blog": "Blog", "about": "About", "method": "Methodology and sources",
            "checked": "Checked examples", "changes": "Changelog", "error": "Found an error? Tell me", "methodology": "Methodology",
            "privacy": "Privacy", "tester": "Become a tester", "by": "apps and free tools by", "cookies": "No account, no tracking cookies.",
-           "skip": "Skip to content", "og_alt": "Dre Dev Tools: free calculators for the trades. HVAC, electrical, coatings, pool, baking, soap"},
+           "skip": "Skip to content", "a11y": "Accessibility", "og_alt": "Dre Dev Tools: free calculators for the trades. HVAC, electrical, coatings, pool, baking, soap"},
     "uk": {"apps": "Застосунки", "tools": "Безкоштовні інструменти", "blog": "Блог", "about": "Про автора",
            "method": "Методика і джерела (англ.)", "checked": "Перевірені приклади (англ.)", "changes": "Журнал змін (англ.)",
            "error": "Знайшли помилку? Напишіть мені", "methodology": "Методика", "privacy": "Конфіденційність",
            "tester": "Стати тестером", "by": "застосунки й безкоштовні інструменти від", "cookies": "Без акаунта і без cookie для стеження.",
-           "skip": "Перейти до змісту", "og_alt": "Dre Dev Tools: безкоштовні калькулятори для майстрів. HVAC, електрика, покриття, басейн, випічка, мило"},
+           "skip": "Перейти до змісту", "a11y": "Доступність", "og_alt": "Dre Dev Tools: безкоштовні калькулятори для майстрів. HVAC, електрика, покриття, басейн, випічка, мило"},
 }
 
 
@@ -596,6 +596,7 @@ def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="",
 <a href="{home}">{t["tools"]}</a>
 <a href="{rel}methodology.html">{t["methodology"]}</a>
 <a href="{PRIVACY_URL}">{t["privacy"]}</a>
+<a href="{SITE}/accessibility/{"uk/" if lang == "uk" else ""}">{t["a11y"]}</a>
 <a href="{SITE}/testers/">{t["tester"]}</a>
 <a href="{SITE}/blog/">{t["blog"]}</a>
 <a href="https://github.com/andronaft">GitHub</a>
