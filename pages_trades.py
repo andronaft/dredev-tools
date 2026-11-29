@@ -858,7 +858,7 @@ def acid_form():
             + inp("aph", "pH now", "", "8.0") + inp("ato", "pH you want", "", "7.5")
             + inp("ata", "Total alkalinity", "(ppm)", "80") + inp("acya", "Stabilizer, CYA", "(ppm)", "40")
             + inp("abor", "Borates", "(ppm)", "0")
-            + sel("astr", "Muriatic acid", [("31.45", "31.45 % (20° Baumé)", True), ("14.5", "14.5 %", False)], "(see the label)"))
+            + sel("astr", "Muriatic acid", [("31.45", "31.45 %", True), ("14.5", "14.5 %", False)], "(see the label)"))
 
 
 ACID_RESULT = rows("a-amt", "Muriatic acid, in total", [("a-first", "Add first"), ("a-ta", "Alkalinity afterwards"), ("a-note", "Next")]) \
