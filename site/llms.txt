@@ -2,7 +2,7 @@
 
 > Phone apps for HVAC techs, electricians, floor coating installers, roofers, concrete crews, pool techs, soft washers and makers, many with a free browser calculator that uses the same formulas. Numbers come from published tables (refrigerant PT data, NEC 310.16, IEC 60364). Every app works offline, has no account and no ads, and keeps data on the phone.
 
-HVAC Charge, Electrician Calc, CoatCalc, Days Until, Focus Sprint, PoolPro, SoftWash Pro, RoofCalc, PaintBid, SiteLog, Lye Calc and Leben in DE are on Google Play. Electrician Calc and Focus Sprint are also on the App Store. The other Android apps are in closed testing on Google Play and anyone can join for free: https://zhukovskyi.space/testers/ . Last updated: 2026-11-28. Made by Andrii Zhukovskyi (https://zhukovskyi.space/). Support: mobile.support@zhukovskyi.space.
+HVAC Charge, Electrician Calc, CoatCalc, Days Until, Focus Sprint, PoolPro, SoftWash Pro, RoofCalc, PaintBid, SiteLog, Lye Calc and Leben in DE are on Google Play. Electrician Calc, Focus Sprint and PoolPro are also on the App Store. The other Android apps are in closed testing on Google Play and anyone can join for free: https://zhukovskyi.space/testers/ . Last updated: 2026-11-29. Made by Andrii Zhukovskyi (https://zhukovskyi.space/). Support: mobile.support@zhukovskyi.space.
 
 ## Apps you can install now
 
@@ -67,7 +67,7 @@ Free in the browser, same formulas: [Epoxy coverage calculator](https://zhukovsk
 
 ### PoolPro: Chemistry & Route
 
-Pool chemical calculator: exact doses for the products you own, CSI, a test log and a service route. Available on Google Play. Page: https://zhukovskyi.space/apps/poolpro/
+Pool chemical calculator: exact doses for the products you own, CSI, a test log and a service route. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/poolpro/
 
 PoolPro turns a pool test into exact doses for the chemicals already on your shelf, in the order to add them. For pool owners and pool service techs. Offline, no account, no ads and no brand pushing.
 
@@ -295,6 +295,7 @@ Pro:
 - [Rebar size chart](https://zhukovskyi.space/calculators/concrete/rebar-size-chart.html): US #3–#18, metric Ø6–Ø40 and Canadian 10M–55M: diameter, area, weight.
 - [Garage floor epoxy calculator](https://zhukovskyi.space/calculators/coating/garage-floor-epoxy-calculator.html): Gallons and kits for a 1, 2 or 3 car garage by system.
 - [How much chlorine to add](https://zhukovskyi.space/calculators/pool/how-much-chlorine-to-add.html): Liquid chlorine, cal-hypo or trichlor for your pool's gallons.
+- [Pool CSI and LSI calculator](https://zhukovskyi.space/calculators/pool/csi-calculator.html): Is the water corrosive, balanced or scaling?
 - [Shift pattern calendars](https://zhukovskyi.space/calculators/shifts/): 4 on 4 off, 2-2-3, DuPont and more: calendar, hours and days off.
 - [Mead ABV calculator](https://zhukovskyi.space/calculators/brewing/mead-abv-calculator.html): ABV for mead, cider and wine from SG, Brix or Plato.
 - [Honey per gallon calculator](https://zhukovskyi.space/calculators/brewing/honey-per-gallon-calculator.html): Honey for a target gravity, or the gravity from your honey.

@@ -29,6 +29,7 @@ HOME_CARDS = [
     (REBAR_PAGE, "Concrete", "Rebar size chart", "US #3–#18, metric Ø6–Ø40 and Canadian 10M–55M: diameter, area, weight.", "t-slab"),
     ("coating/garage-floor-epoxy-calculator.html", "Coatings", "Garage floor epoxy calculator", "Gallons and kits for a 1, 2 or 3 car garage by system.", "t-coat"),
     ("pool/how-much-chlorine-to-add.html", "Pool", "How much chlorine to add", "Liquid chlorine, cal-hypo or trichlor for your pool's gallons.", "t-pool"),
+    ("pool/csi-calculator.html", "Pool", "Pool CSI and LSI calculator", "Is the water corrosive, balanced or scaling?", "t-pool"),
     ("shifts/index.html", "Shifts", "Shift pattern calendars", "4 on 4 off, 2-2-3, DuPont and more: calendar, hours and days off.", "t-lid"),
 ]
 
@@ -776,8 +777,74 @@ def build_pool():
             ("How long after adding chlorine can you swim?",
              "Follow the product label. As a rule, let the pump circulate the water, test again, and swim only when the free chlorine is back within the range for your pool."),
         ], "t-pool", ("poolpro", "chlorine", POOL_PITCH), "chlor", pool_form(15000), POOL_RESULT, "Chlorine charts and worked example", POOL_NOTE,
-        extra=c.related("More pool tools", [("pool/pool-chemical-calculator.html", "Pool chemical calculator")]),
+        extra=c.related("More pool tools", [("pool/csi-calculator.html", "CSI and LSI calculator"), ("pool/pool-chemical-calculator.html", "Pool chemical calculator")]),
         embed=("pool-chlorine", 800), extra_ld=[opendata.POOL_CHLORINE_LD])
+
+
+CSI_PAGE = "pool/csi-calculator.html"
+BALANCE_SRC = '<a href="https://www.troublefreepool.com/threads/csi-formula.19688/">Trouble Free Pool forum, the CSI formula used by Pool Math</a>'
+FORMULAS_REPO = "https://github.com/andronaft/pool-chemistry-formulas"
+
+
+def csi_form():
+    return (seg("bunit", "Temperature unit", [("f", "°F"), ("c", "°C")])
+            + inp("bph", "pH", "", "7.6") + inp("btemp", "Water temperature", "(°F)", "80")
+            + inp("bta", "Total alkalinity", "(ppm)", "80") + inp("bch", "Calcium hardness", "(ppm)", "300")
+            + inp("bcya", "Stabilizer, CYA", "(ppm)", "40") + inp("bsalt", "Salt", "(ppm)", "0")
+            + inp("bbor", "Borates", "(ppm)", "0", True))
+
+
+CSI_RESULT = rows("b-csi", "Calcite saturation index", [("b-state", "Water is"), ("b-lsi", "LSI (Langelier)"), ("b-carb", "Carbonate alkalinity")]) \
+    + '<p class="note">An index of one water sample, not a dose. Balanced water still needs sanitizer.</p>'
+
+
+def sx(v):
+    return ("+" if v >= 0 else "−") + f"{abs(v):.2f}"
+
+
+def build_csi():
+    base = dict(ta=80, temp_c=26.7, cya=40)
+    t1 = table("CSI by pH and calcium hardness (TA 80, CYA 40, 80 °F, no salt)", ["Calcium hardness", "pH 7.2", "pH 7.5", "pH 7.8", "pH 8.2"],
+               [[f"{ch} ppm"] + [sx(m.csi(ph, ch=ch, **base)) for ph in (7.2, 7.5, 7.8, 8.2)] for ch in (100, 200, 300, 400, 600)],
+               src(BALANCE_SRC, "29 November 2026") + " Between −0.3 and +0.3 is balanced.")
+    t2 = table("Same pH and TA, different stabilizer (pH 7.5, TA 80)", ["CYA", "Carbonate alkalinity", "CSI at CH 300, 80 °F"],
+               [[f"{cya} ppm", f"{m.carbonate_alkalinity(7.5, 80, cya):.0f} ppm", sx(m.csi(7.5, 80, 300, 26.7, cya=cya))] for cya in (0, 30, 50, 80, 100)],
+               "Part of what a total alkalinity test measures is cyanurate, which does not take part in calcium carbonate balance. "
+               "The formula subtracts it before it works out the index.")
+    t3 = table("Same water, different temperature (pH 7.6, TA 80, CH 300, CYA 40)", ["Water", "CSI"],
+               [[f"{deg} °F ({(deg - 32) * 5 / 9:.0f} °C)", sx(m.csi(7.6, 80, 300, (deg - 32) * 5 / 9, cya=40))] for deg in (40, 60, 80, 90, 104)],
+               "Cold water is more aggressive to plaster and grout; a heated spa leans towards scale.")
+    ex = guides.example("pH 7.6, TA 80, CH 300, CYA 40, 80 °F", [
+        f"Carbonate alkalinity: 80 minus the cyanurate share = {m.carbonate_alkalinity(7.6, 80, 40):.0f} ppm.",
+        "CSI = pH − 6.9395 + log10(CH) + log10(carbonate alkalinity) − 2.56·√I ÷ (1 + 1.65·√I) − 1412.5 ÷ (°C + 273.15).",
+        "I, the ionic strength, comes from calcium hardness, total alkalinity and salt.",
+    ], f"Result: CSI {sx(m.csi(7.6, 80, 300, 26.7, cya=40))}.")
+    answer = ("the calcite saturation index (CSI) says whether pool water tends to dissolve calcium from plaster and grout (below −0.3) "
+              "or to leave scale (above +0.3). It needs pH, total alkalinity, calcium hardness and water temperature, and is more accurate with CYA, salt and borates.")
+    c.page(
+        CSI_PAGE, "Pool CSI Calculator (Calcite Saturation Index) and LSI | Free",
+        "Free pool CSI and LSI calculator: enter pH, alkalinity, calcium hardness, CYA, salt and temperature to see if the water is corrosive, balanced or scaling.",
+        "Pool", "Free pool tool", "Pool CSI and LSI calculator",
+        "Is your water eating the plaster or leaving scale? Enter one test and see both saturation indexes, with the stabilizer taken out of the alkalinity.",
+        answer, [t1, t2, t3, ex], [
+            ("What is a good CSI for a pool?",
+             "Between −0.3 and +0.3. Below that the water tends to dissolve calcium from plaster and grout; above it, calcium carbonate tends to come out as scale."),
+            ("What is the difference between CSI and LSI?",
+             "Both compare the water with calcium carbonate saturation. LSI is Langelier's index in Carrier's form; CSI is the version used by Trouble Free Pool's Pool Math, "
+             "with its own term for ionic strength. The two can differ by a few tenths, so compare a reading with earlier readings of the same index."),
+            ("Why does CYA change the result?",
+             "A total alkalinity test counts cyanurate as alkalinity. Only the carbonate part matters for calcium carbonate, so the CYA share is subtracted first, "
+             "and more stabilizer at the same TA gives a lower index."),
+            ("How do I raise a low CSI?",
+             "Raise pH, total alkalinity or calcium hardness. pH usually moves the index most. Change one thing, let the water circulate, test again, and follow the product label."),
+            ("Does a vinyl or fiberglass pool need a balanced CSI?",
+             "The surface does not need calcium the way plaster does, but metal parts and heaters still see the water. Follow the maker's ranges for your surface and equipment."),
+            ("Can I check the formula?",
+             f'Yes. The same formulas are open, with tests: <a href="{FORMULAS_REPO}">pool-chemistry-formulas on GitHub</a>.'),
+        ], "t-pool", ("poolpro", "csi", POOL_PITCH), "csi", csi_form(), CSI_RESULT, "CSI charts and worked example",
+        extra=c.related("More pool tools", [("pool/how-much-chlorine-to-add.html", "How much chlorine to add"),
+                                            ("pool/pool-chemical-calculator.html", "Pool chemical calculator")]),
+        embed=("pool-csi", 900), checked="29 November 2026")
 
 
 def build():
@@ -791,6 +858,7 @@ def build():
     build_slab()
     build_rebar()
     build_pool()
+    build_csi()
 
 
 # Rows for the methodology page (trust.METHODS): (calculator, page, tables and formulas, assumptions, limits).
@@ -826,6 +894,11 @@ METHODS = [
      ["The pool volume and the strength on the label are right."],
      ["The product label comes first, including its largest single dose.", "Never mix pool chemicals. Add in portions and test again.",
       "It does not handle pH, alkalinity or water balance."]),
+    ("Pool CSI and LSI calculator", "pool/csi-calculator.html",
+     ["CSI = pH &minus; 6.9395 + log CH + log carbonate alkalinity &minus; 2.56&radic;I &divide; (1 + 1.65&radic;I) &minus; 1412.5 &divide; (&deg;C + 273.15), the formula used by Trouble Free Pool (read 29 November 2026).",
+      "LSI in Carrier's form, on the same carbonate alkalinity, with TDS the larger of 1,000 ppm and the salt reading. The same formulas as in the PoolPro app."],
+     ["One sample, with the readings in ppm and the temperature of the water."],
+     ["An index, not a dose and not a sanitation check.", "It is only as good as the test kit.", "The &plusmn;0.3 band is a convention."]),
     ("Shift pattern calendars", "shifts/",
      ["Each rota is written out day by day and counted: hours per week = hours per cycle &divide; cycle days &times; 7; days off a year = days off per cycle &divide; cycle days &times; 365.25.",
       "The sequences are those of the ShiftWise app where it has the pattern, and of the sources named on each page (read 12 November 2026)."],

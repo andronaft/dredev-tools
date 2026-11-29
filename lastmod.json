@@ -1,18 +1,18 @@
 {
  "https://zhukovskyi.space/calculators/": {
-  "hash": "3a9f145136dc0bea",
-  "date": "2026-11-26"
+  "hash": "119178a12a5f6781",
+  "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/aquarium/": {
   "hash": "ceac8f44b978db52",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/aquarium/ammonia-toxicity-chart.html": {
-  "hash": "77435a12e5d51baf",
+  "hash": "bfcba75e162d9297",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/aquarium/salinity-to-specific-gravity.html": {
-  "hash": "d6ae292ad0daaf86",
+  "hash": "ce4a1f38014c8878",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/bread/": {
@@ -28,15 +28,15 @@
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/brewing/brix-plato-sg-chart.html": {
-  "hash": "ac52a19fd97bce09",
+  "hash": "723e7e2c7c13190d",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/brewing/honey-per-gallon-calculator.html": {
-  "hash": "ef8b6db3d814b8b0",
+  "hash": "d901c93b43d135f1",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/brewing/mead-abv-calculator.html": {
-  "hash": "d0448c43232cf2d0",
+  "hash": "9304f96ef62d518b",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/candles/": {
@@ -44,16 +44,16 @@
   "date": "2026-11-25"
  },
  "https://zhukovskyi.space/calculators/candles/candle-wax-calculator.html": {
-  "hash": "1207637530e0d066",
+  "hash": "6ad43c6a5e733c83",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/candles/fragrance-load-calculator.html": {
-  "hash": "9def58fd683f8569",
+  "hash": "09baff0f05d90bf5",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/changelog.html": {
-  "hash": "bfdb18ce2eb70b73",
-  "date": "2026-11-25"
+  "hash": "bb171a01c80e8a4b",
+  "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/coating/": {
   "hash": "6ce9e7ad0a696bad",
@@ -64,7 +64,7 @@
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/coating/garage-floor-epoxy-calculator.html": {
-  "hash": "864e6dcdecbfb934",
+  "hash": "0c4ffce0610e7ebf",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/coffee/": {
@@ -72,7 +72,7 @@
   "date": "2026-11-25"
  },
  "https://zhukovskyi.space/calculators/coffee/espresso-ratio-calculator.html": {
-  "hash": "f55cb25be4d74d3c",
+  "hash": "dcc07df2341fb484",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/concrete/": {
@@ -80,11 +80,11 @@
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/concrete/concrete-slab-calculator.html": {
-  "hash": "b793ad3086e311ff",
+  "hash": "9e78043f5cf2c5d2",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/concrete/rebar-size-chart.html": {
-  "hash": "dcc39dad3d2576a6",
+  "hash": "a2e4e15a31cce273",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/countdown/": {
@@ -164,11 +164,11 @@
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/embed/": {
-  "hash": "8943c7ffe61fee1e",
-  "date": "2026-11-27"
+  "hash": "e563e554986032a2",
+  "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/embed/uk/": {
-  "hash": "e106d24f947d62b0",
+  "hash": "9017c6014997a921",
   "date": "2026-11-27"
  },
  "https://zhukovskyi.space/calculators/hvac/": {
@@ -352,15 +352,15 @@
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/hydroponics/ec-chart-by-crop.html": {
-  "hash": "6e762179a766fafa",
+  "hash": "10f19c5cd6dd7f6d",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/hydroponics/ec-to-ppm-converter.html": {
-  "hash": "75be0f65f398c53b",
+  "hash": "28efe0931c151054",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/hydroponics/vpd-chart.html": {
-  "hash": "4181923184060f46",
+  "hash": "905fe24299939e3e",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/knitting/": {
@@ -368,39 +368,43 @@
   "date": "2026-11-25"
  },
  "https://zhukovskyi.space/calculators/knitting/gauge-calculator.html": {
-  "hash": "953820a7b54f2545",
+  "hash": "aa0aed1e41d49838",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/knitting/yarn-yardage-calculator.html": {
-  "hash": "6086e153b0909dc2",
+  "hash": "b57a07cbf86e0d4f",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/methodology.html": {
-  "hash": "c88fb7b6cc572965",
-  "date": "2026-11-26"
+  "hash": "0972f40d3060f5ed",
+  "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/pool/": {
-  "hash": "10a1be5f86398e65",
-  "date": "2026-11-25"
+  "hash": "a03a6486ec7f5222",
+  "date": "2026-11-29"
+ },
+ "https://zhukovskyi.space/calculators/pool/csi-calculator.html": {
+  "hash": "80a84631f132fbe7",
+  "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/pool/how-much-chlorine-to-add.html": {
-  "hash": "914b415dbd9719f7",
-  "date": "2026-11-26"
+  "hash": "8fd2933f93e25e3c",
+  "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/pool/pool-chemical-calculator.html": {
-  "hash": "10458f4e84ace8e3",
-  "date": "2026-11-26"
+  "hash": "0a5712045e6556ee",
+  "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/roofing/": {
   "hash": "bc7822bf345b7431",
   "date": "2026-11-25"
  },
  "https://zhukovskyi.space/calculators/roofing/roof-pitch-multiplier-chart.html": {
-  "hash": "3bb93166a87f83cc",
+  "hash": "b4a8a28ea4157ed0",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/roofing/shingle-bundles-calculator.html": {
-  "hash": "e70df26d8195c4ce",
+  "hash": "e0c1ca31c4e3357b",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/": {
@@ -408,27 +412,27 @@
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/2-2-3-pitman.html": {
-  "hash": "22a14b8fc1b96fd1",
+  "hash": "022ee795d7753264",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/3-on-3-off.html": {
-  "hash": "46bff2c75652a541",
+  "hash": "83b48677d9a23ccb",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/4-on-3-off.html": {
-  "hash": "8abd505bf566dbec",
+  "hash": "5de450edf69732e4",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/4-on-4-off.html": {
-  "hash": "3d2e03f2a28706e4",
+  "hash": "91e93e729dc92689",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/continental.html": {
-  "hash": "669d40cf8f4a18d3",
+  "hash": "b9f2bece7a6e5fa7",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/dupont.html": {
-  "hash": "e851b5a9a66d0570",
+  "hash": "2cbc9713ecce791b",
   "date": "2026-11-26"
  },
  "https://zhukovskyi.space/calculators/shifts/public-holidays-and-rest.html": {

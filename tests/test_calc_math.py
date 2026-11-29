@@ -358,5 +358,25 @@ class Address(unittest.TestCase):
             self.assertIsNone(js(f"m.gallonsFromUrl({bad!r}, '')"), bad)
 
 
+class TestPoolBalance(unittest.TestCase):
+    def test_csi_worked_by_hand(self):  # pool-chem-app/test/chem_test.dart: pH 7.6, TA 80, CH 300, 25 °C
+        self.assertAlmostEqual(m.csi(7.6, 80, 300, 25), 0.078, delta=0.002)
+
+    def test_cya_lowers_carbonate_alkalinity(self):
+        self.assertLess(m.carbonate_alkalinity(7.5, 80, cya=50), 80)
+        self.assertLess(m.csi(7.5, 80, 300, 26.7, cya=50), m.csi(7.5, 80, 300, 26.7))
+
+    def test_meaningless_inputs(self):
+        self.assertIsNone(m.csi(7.5, 80, 0, 26.7))
+        self.assertIsNone(m.lsi(7.5, 10, 300, 26.7, cya=100))
+
+    def test_js_matches_python(self):
+        for ph, ta, ch, temp, cya, salt, bor in ((7.6, 80, 300, 25, 0, 0, 0), (7.2, 60, 150, 10, 50, 3200, 0), (8.0, 120, 500, 38, 70, 1000, 40)):
+            args = f"{{ph: {ph}, ta: {ta}, ch: {ch}, tempC: {temp}, cya: {cya}, salt: {salt}, borates: {bor}}}"
+            got = js(f"[m.csi({args}), m.lsi({args})]")
+            self.assertAlmostEqual(got[0], m.csi(ph, ta, ch, temp, cya, salt, bor), places=9)
+            self.assertAlmostEqual(got[1], m.lsi(ph, ta, ch, temp, cya, salt, bor), places=9)
+
+
 if __name__ == "__main__":
     unittest.main()

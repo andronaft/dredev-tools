@@ -157,6 +157,23 @@
     };
   }
 
+  // PoolPro: pool-chem-app/lib/feature/chem/balance.dart (CSI as TFP Pool Math has it; LSI by Carrier's formula)
+  const carbAlk = (ph, ta, cya, borates) =>
+    ta - (0.38772 * cya) / (1 + Math.pow(10, 6.83 - ph)) - (4.63 * borates) / (1 + Math.pow(10, 9.11 - ph));
+  function csi({ ph, ta, ch, tempC, cya = 0, salt = 0, borates = 0 }) {
+    const carb = carbAlk(ph, ta, cya, borates);
+    if (!(ch > 0) || !(carb > 0)) return NaN;
+    const s = Math.sqrt((1.5 * ch + ta) / 50045 + Math.max(0, salt - 1.168 * ch) / 58440);
+    return ph - 6.9395 + Math.log10(ch) + Math.log10(carb) - (2.56 * s) / (1 + 1.65 * s) - 1412.5 / (tempC + 273.15);
+  }
+  function lsi({ ph, ta, ch, tempC, cya = 0, salt = 0, borates = 0 }) {
+    const carb = carbAlk(ph, ta, cya, borates);
+    if (!(ch > 0) || !(carb > 0)) return NaN;
+    const a = (Math.log10(Math.max(1000, salt)) - 1) / 10;
+    const b = -13.12 * Math.log10(tempC + 273) + 34.55;
+    return ph - (9.3 + a + b - (Math.log10(ch) - 0.4 + Math.log10(carb)));
+  }
+
   // A slab size or a pool volume passed in the address: "#20x20" or "?size=20x20"; "#15000-gallons" or "?gallons=15000".
   // The size tables link to the same "#…" forms, so one page serves every size.
   function slabFromUrl(hash, search) {
@@ -173,7 +190,7 @@
     svp, leafVpd, rhForVpd, dewPoint,
     fillFromWater, candleSplit, convertLoad, pitchFactor, hipFactor, pitchDegrees, roof, brewRatio, shotStyle, skeinsNeeded,
     swatchYarn, lengthFromWeight, gaugeCount, dayNumber, cycleDay, yearStats, coatGallons, coatRate, kits, slabFt3, bagsFor,
-    orderRounded, piecesFor, rebarGrid, chlorineDose, chlorineSide, CHLORINE, slabFromUrl, gallonsFromUrl,
+    orderRounded, piecesFor, rebarGrid, chlorineDose, chlorineSide, CHLORINE, carbAlk, csi, lsi, slabFromUrl, gallonsFromUrl,
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = math; return; }
 
@@ -667,9 +684,41 @@
     document.querySelectorAll('.embed-code').forEach((t) => t.addEventListener('focus', () => t.select()));
   }
 
+  /* Pool water balance: CSI and LSI */
+  function initCsi() {
+    let f = true;
+    const unit = segmented('bunit', () => {
+      const next = unit() === 'f';
+      if (next !== f) {
+        const v = num('btemp');
+        if (Number.isFinite(v)) $('btemp').value = trim(next ? (v * 9) / 5 + 32 : ((v - 32) * 5) / 9, 1).replace(/,/g, '');
+        f = next;
+      }
+      $('btemp-unit').textContent = f ? '(°F)' : '(°C)';
+      run();
+    });
+    const signed = (v) => (Number.isFinite(v) ? (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) : '–');
+    function run() {
+      const t = num('btemp');
+      const water = {
+        ph: num('bph'), ta: num('bta'), ch: num('bch'), tempC: f ? ((t - 32) * 5) / 9 : t,
+        cya: num('bcya') || 0, salt: num('bsalt') || 0, borates: num('bbor') || 0,
+      };
+      const ok = water.ph > 0 && water.ta > 0 && Number.isFinite(water.tempC);
+      const c = ok ? csi(water) : NaN;
+      big('b-csi', signed(c), 'CSI');
+      set('b-state', !Number.isFinite(c) ? '–' : c < -0.3 ? 'Corrosive: below −0.3' : c > 0.3 ? 'Scaling: above +0.3' : 'Balanced: −0.3 to +0.3');
+      set('b-lsi', signed(ok ? lsi(water) : NaN));
+      const carb = ok ? carbAlk(water.ph, water.ta, water.cya, water.borates) : NaN;
+      set('b-carb', carb > 0 ? `${fmt(carb, 0)} ppm` : '–');
+    }
+    listen(['bph', 'bta', 'bch', 'bcya', 'bsalt', 'bbor', 'btemp'], run);
+    run();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const inits = { abv: initAbv, honey: initHoney, ec: initEc, vpd: initVpd, grav: initGravity, frag: initFragrance, jar: initJar, roof: initRoof, ratio: initRatio,
-      yarn: initYarn, gauge: initGauge, shift: initShift, garage: initGarage, slab: initSlab, rebar: initRebar, chlor: initChlorine, embed: initEmbed };
+      yarn: initYarn, gauge: initGauge, shift: initShift, garage: initGarage, slab: initSlab, rebar: initRebar, chlor: initChlorine, csi: initCsi, embed: initEmbed };
     const init = inits[document.body.dataset.calc];
     if (init) init();
   });

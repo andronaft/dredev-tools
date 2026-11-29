@@ -472,3 +472,31 @@ def chlorine_side(product, ppm):
     """What a dry product adds besides chlorine: (ppm CYA, ppm calcium hardness)."""
     kind = CHLORINE[product][1]
     return CYA_PER_FC.get(kind, 0) * ppm, CH_PER_FC.get(kind, 0) * ppm
+
+
+# ---------- PoolPro: pool-chem-app/lib/feature/chem/balance.dart ----------
+
+
+def carbonate_alkalinity(ph, ta, cya=0.0, borates=0.0):
+    """TA minus what cyanurate and borate contribute at this pH (Chem Geek, TFP thread 19688)."""
+    return ta - 0.38772 * cya / (1 + 10 ** (6.83 - ph)) - 4.63 * borates / (1 + 10 ** (9.11 - ph))
+
+
+def csi(ph, ta, ch, temp_c, cya=0.0, salt=0.0, borates=0.0):
+    """Calcite Saturation Index as TFP Pool Math computes it; None without calcium or carbonate alkalinity."""
+    carb = carbonate_alkalinity(ph, ta, cya, borates)
+    if ch <= 0 or carb <= 0:
+        return None
+    ionic = (1.5 * ch + ta) / 50045 + max(0.0, salt - 1.168 * ch) / 58440
+    s = math.sqrt(ionic)
+    return ph - 6.9395 + math.log10(ch) + math.log10(carb) - 2.56 * s / (1 + 1.65 * s) - 1412.5 / (temp_c + 273.15)
+
+
+def lsi(ph, ta, ch, temp_c, cya=0.0, salt=0.0, borates=0.0):
+    """Langelier index, Carrier's formula, on carbonate alkalinity; TDS = max(1,000, salt)."""
+    carb = carbonate_alkalinity(ph, ta, cya, borates)
+    if ch <= 0 or carb <= 0:
+        return None
+    a = (math.log10(max(1000.0, salt)) - 1) / 10
+    b = -13.12 * math.log10(temp_c + 273) + 34.55
+    return ph - ((9.3 + a + b) - (math.log10(ch) - 0.4 + math.log10(carb)))

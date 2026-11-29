@@ -25,6 +25,8 @@ CHANGE = ("2026-11-13", "New", "Calculators for roofing, concrete slabs, garage 
           "mead and cider, hydroponics, candles, espresso and knitting. Each uses the formulas of the matching Dre Dev app. "
           "Some can be embedded on other sites.")
 
+CHANGE_CSI = ("2026-11-29", "New", "Pool CSI and LSI calculator, with the formulas of the PoolPro app. PoolPro is now on the App Store.")
+
 
 def build(b):
     calcs_common.init(b)
@@ -34,6 +36,8 @@ def build(b):
             trust.METHODS.append(row)
     if CHANGE not in trust.CHANGES:
         trust.CHANGES.insert(0, CHANGE)
+    if CHANGE_CSI not in trust.CHANGES:
+        trust.CHANGES.insert(0, CHANGE_CSI)
     pages_trades.build()
     pages_hobby.build()
     pages_aquarium.build()

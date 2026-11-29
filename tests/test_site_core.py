@@ -171,9 +171,11 @@ class BuiltSite(unittest.TestCase):
 
     def test_app_banner_only_where_an_app_store_app_is_promoted(self):
         with_banner = {name for name, text in self.html.items() if 'name="apple-itunes-app"' in text}
-        for name in with_banner:
-            self.assertIn("app-id=6830185126", self.html[name])
-            self.assertIn("<!-- app:electrician-calc -->", self.html[name])
+        for name in with_banner:  # the banner's app is the App Store app the page promotes
+            app_id = re.search(r'app-id=(\d+)', self.html[name]).group(1)
+            app = {"6830185126": "electrician-calc", "6834753626": "poolpro"}[app_id]
+            self.assertIn(f"<!-- app:{app} -->", self.html[name])
+        self.assertIn("pool/csi-calculator.html", with_banner)
         self.assertIn("electrical/voltage-drop-calculator.html", with_banner)
         self.assertNotIn("hvac/superheat-subcooling-calculator.html", with_banner)
         self.assertNotIn("index.html", with_banner)
