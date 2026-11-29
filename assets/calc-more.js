@@ -174,6 +174,24 @@
     return ph - (9.3 + a + b - (Math.log10(ch) - 0.4 + Math.log10(carb)));
   }
 
+  // PoolPro: pool-chem-app/lib/feature/chem/water_model.dart, products.dart (carbonate + cyanurate + borate buffers)
+  const carbonateFactor = (ph) => {
+    const h = Math.pow(10, -ph), k1 = Math.pow(10, -6.3), k2 = Math.pow(10, -10.2);
+    return (k1 * h + 2 * k1 * k2) / (h * h + k1 * h + k1 * k2);
+  };
+  const otherAlk = (ph, cya, boron) =>
+    cya / (1 + Math.pow(10, 6.83 - ph)) + boron / (1 + Math.pow(10, 9.11 - ph)) + (Math.pow(10, ph - 14) - Math.pow(10, -ph)) * 1000;
+  // Millilitres of muriatic acid from one pH down to another, and the TA afterwards; null when it cannot be worked out.
+  function acidDose({ ph, target, ta, cya = 0, borates = 0, litres, strength = 31.45 }) {
+    const c = cya / 129.07, boron = borates / 10.81, alk = ta / 50.04;
+    const carb = alk - otherAlk(ph, c, boron);
+    if (!(carb > 0) || !(target < ph) || !(litres > 0)) return null;
+    const ct = carb / carbonateFactor(ph);
+    const mmol = Math.max(0, alk - (ct * carbonateFactor(target) + otherAlk(target, c, boron)));
+    const molar = ((strength / 100) * (1 + 0.005 * strength) * 1000) / 36.46;
+    return { ml: (mmol * litres) / molar, taAfter: (alk - mmol) * 50.04 };
+  }
+
   // A slab size or a pool volume passed in the address: "#20x20" or "?size=20x20"; "#15000-gallons" or "?gallons=15000".
   // The size tables link to the same "#…" forms, so one page serves every size.
   function slabFromUrl(hash, search) {
@@ -190,7 +208,7 @@
     svp, leafVpd, rhForVpd, dewPoint,
     fillFromWater, candleSplit, convertLoad, pitchFactor, hipFactor, pitchDegrees, roof, brewRatio, shotStyle, skeinsNeeded,
     swatchYarn, lengthFromWeight, gaugeCount, dayNumber, cycleDay, yearStats, coatGallons, coatRate, kits, slabFt3, bagsFor,
-    orderRounded, piecesFor, rebarGrid, chlorineDose, chlorineSide, CHLORINE, carbAlk, csi, lsi, slabFromUrl, gallonsFromUrl,
+    orderRounded, piecesFor, rebarGrid, chlorineDose, chlorineSide, CHLORINE, carbAlk, csi, lsi, acidDose, slabFromUrl, gallonsFromUrl,
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = math; return; }
 
@@ -716,9 +734,46 @@
     run();
   }
 
+  /* Muriatic acid to lower pH */
+  function initAcid() {
+    let gal = true;
+    const unit = segmented('aunit', () => {
+      const next = unit() === 'gal';
+      if (next !== gal) {
+        const v = num('avol');
+        if (Number.isFinite(v)) $('avol').value = String(Math.round(next ? v / 3.785411784 : v * 3.785411784));
+        gal = next;
+      }
+      $('avol-unit').textContent = gal ? '(US gallons)' : '(litres)';
+      run();
+    });
+    const amount = (ml) => (gal
+      ? (ml / 29.5735 >= 128 ? `${fmt(ml / 3785.411784, 2)} gal` : `${fmt(ml / 29.5735, ml / 29.5735 < 10 ? 1 : 0)} fl oz`)
+      : (ml >= 1000 ? `${fmt(ml / 1000, 2)} L` : `${fmt(ml, 0)} mL`));
+    function run() {
+      const ph = num('aph'), target = num('ato'), ta = num('ata'), v = num('avol');
+      let problem = '';
+      if (!(ph >= 6.8 && ph <= 9 && ta > 0 && v > 0 && Number.isFinite(target))) problem = 'Enter pool volume, pH (6.8 to 9) and alkalinity';
+      else if (target < 7) problem = 'Pick a target of 7.0 or higher';
+      else if (target >= ph) problem = 'No acid needed: pH is at or below the target';
+      const d = problem ? null : acidDose({
+        ph, target, ta, cya: num('acya') || 0, borates: num('abor') || 0,
+        litres: gal ? v * 3.785411784 : v, strength: +$('astr').value,
+      });
+      if (!problem && !d) problem = 'Alkalinity is too low for this much stabilizer or borate: test again';
+      $('a-amt').textContent = d ? amount(d.ml) : '–';
+      set('a-first', d ? amount(d.ml / 2) : '–');
+      set('a-ta', d ? `about ${fmt(d.taAfter, 0)} ppm` : '–');
+      set('a-note', problem || 'Add about half, run the pump, test again');
+    }
+    $('astr').addEventListener('change', run);
+    listen(['avol', 'aph', 'ato', 'ata', 'acya', 'abor'], run);
+    run();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const inits = { abv: initAbv, honey: initHoney, ec: initEc, vpd: initVpd, grav: initGravity, frag: initFragrance, jar: initJar, roof: initRoof, ratio: initRatio,
-      yarn: initYarn, gauge: initGauge, shift: initShift, garage: initGarage, slab: initSlab, rebar: initRebar, chlor: initChlorine, csi: initCsi, embed: initEmbed };
+      yarn: initYarn, gauge: initGauge, shift: initShift, garage: initGarage, slab: initSlab, rebar: initRebar, chlor: initChlorine, csi: initCsi, acid: initAcid, embed: initEmbed };
     const init = inits[document.body.dataset.calc];
     if (init) init();
   });

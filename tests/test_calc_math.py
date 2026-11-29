@@ -378,5 +378,26 @@ class TestPoolBalance(unittest.TestCase):
             self.assertAlmostEqual(got[1], m.lsi(ph, ta, ch, temp, cya, salt, bor), places=9)
 
 
+class TestPoolAcid(unittest.TestCase):
+    def test_control_values(self):  # the numbers of pool-chemistry-formulas and the post, fl oz in 10,000 gal
+        floz = lambda **kw: m.acid_dose(8.0, 7.5, 80, **kw)[0] / 29.5735
+        self.assertAlmostEqual(floz(), 9.2, delta=0.1)
+        self.assertAlmostEqual(floz(cya=40), 12.1, delta=0.1)
+        self.assertAlmostEqual(floz(cya=80), 14.9, delta=0.1)
+        self.assertAlmostEqual(floz(cya=40, borates=50), 38.7, delta=0.1)
+        self.assertAlmostEqual(m.acid_dose(8.0, 7.5, 80, 40)[1], 75, delta=0.6)
+
+    def test_no_answer(self):
+        self.assertIsNone(m.acid_dose(7.4, 7.5, 80))
+        self.assertIsNone(m.acid_dose(8.0, 7.5, 20, cya=100))
+
+    def test_js_matches_python(self):
+        for ph, to, ta, cya, bor, strength in ((8.0, 7.5, 80, 40, 0, 31.45), (8.4, 7.2, 140, 70, 30, 14.5)):
+            got = js(f"m.acidDose({{ph: {ph}, target: {to}, ta: {ta}, cya: {cya}, borates: {bor}, litres: 50000, strength: {strength}}})")
+            ml, after = m.acid_dose(ph, to, ta, cya, bor, 50000, strength)
+            self.assertAlmostEqual(got["ml"], ml, places=6)
+            self.assertAlmostEqual(got["taAfter"], after, places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

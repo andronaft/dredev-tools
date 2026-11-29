@@ -27,6 +27,8 @@ CHANGE = ("2026-11-13", "New", "Calculators for roofing, concrete slabs, garage 
 
 CHANGE_CSI = ("2026-11-29", "New", "Pool CSI and LSI calculator, with the formulas of the PoolPro app. PoolPro is now on the App Store.")
 
+CHANGE_ACID = ("2026-11-29", "New", "Muriatic acid calculator for lowering pool pH, with stabilizer and borates counted (PoolPro's buffer model).")
+
 
 def build(b):
     calcs_common.init(b)
@@ -38,6 +40,8 @@ def build(b):
         trust.CHANGES.insert(0, CHANGE)
     if CHANGE_CSI not in trust.CHANGES:
         trust.CHANGES.insert(0, CHANGE_CSI)
+    if CHANGE_ACID not in trust.CHANGES:
+        trust.CHANGES.insert(0, CHANGE_ACID)
     pages_trades.build()
     pages_hobby.build()
     pages_aquarium.build()

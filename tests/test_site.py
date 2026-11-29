@@ -16,7 +16,8 @@ import pages_trades  # noqa: E402
 
 BASE = "https://zhukovskyi.space/calculators"
 NEW_DIRS = ("brewing", "hydroponics", "candles", "coffee", "knitting", "roofing", "shifts", "concrete")
-NEW_FILES = ("coating/garage-floor-epoxy-calculator.html", "pool/how-much-chlorine-to-add.html", "pool/csi-calculator.html")
+NEW_FILES = ("coating/garage-floor-epoxy-calculator.html", "pool/how-much-chlorine-to-add.html", "pool/csi-calculator.html",
+             "pool/muriatic-acid-calculator.html")
 
 
 def new_pages():
@@ -32,14 +33,14 @@ class Site(unittest.TestCase):
         cls.home = (SITE / "index.html").read_text()
 
     def test_page_count(self):
-        # hobby 11, roofing 2, shifts 8 (6 patterns, the hub, rest and holidays), concrete 2 (slab, rebar chart), garage 1, chlorine 1, CSI 1
-        self.assertEqual(len(new_pages()), 11 + 2 + 8 + 2 + 1 + 1 + 1)
+        # hobby 11, roofing 2, shifts 8 (6 patterns, the hub, rest and holidays), concrete 2 (slab, rebar chart), garage 1, chlorine 1, CSI 1, acid 1
+        self.assertEqual(len(new_pages()), 11 + 2 + 8 + 2 + 1 + 1 + 1 + 1)
 
     def test_sizes_are_rows_not_pages(self):
         """Slab sizes and pool volumes live in one table on one page each; a row's link loads the size into the calculator."""
         self.assertEqual(sorted(p.name for p in (SITE / "concrete").glob("*.html") if p.name != "index.html"),
                          ["concrete-slab-calculator.html", "rebar-size-chart.html"])
-        self.assertEqual(sorted(p.name for p in (SITE / "pool").glob("*.html") if p.name != "index.html"), ["csi-calculator.html", "how-much-chlorine-to-add.html", "pool-chemical-calculator.html"])
+        self.assertEqual(sorted(p.name for p in (SITE / "pool").glob("*.html") if p.name != "index.html"), ["csi-calculator.html", "how-much-chlorine-to-add.html", "muriatic-acid-calculator.html", "pool-chemical-calculator.html"])
         slab = (SITE / pages_trades.SLAB_PAGE).read_text()
         for l, w in pages_trades.SLABS:
             self.assertIn(f'<a id="{l}x{w}" href="#{l}x{w}">', slab)

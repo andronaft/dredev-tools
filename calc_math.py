@@ -500,3 +500,30 @@ def lsi(ph, ta, ch, temp_c, cya=0.0, salt=0.0, borates=0.0):
     a = (math.log10(max(1000.0, salt)) - 1) / 10
     b = -13.12 * math.log10(temp_c + 273) + 34.55
     return ph - ((9.3 + a + b) - (math.log10(ch) - 0.4 + math.log10(carb)))
+
+
+# ---------- PoolPro: pool-chem-app/lib/feature/chem/water_model.dart, products.dart ----------
+# Pool water as a carbonate + cyanurate + borate buffer; amounts in mmol/L.
+
+
+def _carbonate_factor(ph):
+    """Alkalinity per mmol of total carbonate: bicarbonate counts once, carbonate twice."""
+    h, k1, k2 = 10 ** -ph, 10 ** -6.3, 10 ** -10.2
+    return (k1 * h + 2 * k1 * k2) / (h * h + k1 * h + k1 * k2)
+
+
+def _other_alk(ph, cya_mmol, boron_mmol):
+    return cya_mmol / (1 + 10 ** (6.83 - ph)) + boron_mmol / (1 + 10 ** (9.11 - ph)) + (10 ** (ph - 14) - 10 ** -ph) * 1000
+
+
+def acid_dose(ph, target, ta, cya=0.0, borates=0.0, litres=37854.11784, strength=31.45):
+    """(millilitres of muriatic acid, TA afterwards) to take one test from [ph] down to [target]; None when the
+    readings leave no carbonate alkalinity (TA too low for that stabilizer) or the target is not below the pH."""
+    cya_mmol, boron, alk = cya / 129.07, borates / 10.81, ta / 50.04
+    carb = alk - _other_alk(ph, cya_mmol, boron)
+    if carb <= 0 or target >= ph:
+        return None
+    ct = carb / _carbonate_factor(ph)
+    mmol = max(0.0, alk - (ct * _carbonate_factor(target) + _other_alk(target, cya_mmol, boron)))
+    molar = strength / 100 * (1 + 0.005 * strength) * 1000 / 36.46
+    return mmol * litres / molar, (alk - mmol) * 50.04

@@ -29,6 +29,7 @@ HOME_CARDS = [
     (REBAR_PAGE, "Concrete", "Rebar size chart", "US #3–#18, metric Ø6–Ø40 and Canadian 10M–55M: diameter, area, weight.", "t-slab"),
     ("coating/garage-floor-epoxy-calculator.html", "Coatings", "Garage floor epoxy calculator", "Gallons and kits for a 1, 2 or 3 car garage by system.", "t-coat"),
     ("pool/how-much-chlorine-to-add.html", "Pool", "How much chlorine to add", "Liquid chlorine, cal-hypo or trichlor for your pool's gallons.", "t-pool"),
+    ("pool/muriatic-acid-calculator.html", "Pool", "Muriatic acid calculator", "How much acid lowers your pool's pH.", "t-pool"),
     ("pool/csi-calculator.html", "Pool", "Pool CSI and LSI calculator", "Is the water corrosive, balanced or scaling?", "t-pool"),
     ("shifts/index.html", "Shifts", "Shift pattern calendars", "4 on 4 off, 2-2-3, DuPont and more: calendar, hours and days off.", "t-lid"),
 ]
@@ -777,11 +778,12 @@ def build_pool():
             ("How long after adding chlorine can you swim?",
              "Follow the product label. As a rule, let the pump circulate the water, test again, and swim only when the free chlorine is back within the range for your pool."),
         ], "t-pool", ("poolpro", "chlorine", POOL_PITCH), "chlor", pool_form(15000), POOL_RESULT, "Chlorine charts and worked example", POOL_NOTE,
-        extra=c.related("More pool tools", [("pool/csi-calculator.html", "CSI and LSI calculator"), ("pool/pool-chemical-calculator.html", "Pool chemical calculator")]),
+        extra=c.related("More pool tools", [(ACID_PAGE_PATH, "Muriatic acid calculator"), ("pool/csi-calculator.html", "CSI and LSI calculator"), ("pool/pool-chemical-calculator.html", "Pool chemical calculator")]),
         embed=("pool-chlorine", 800), extra_ld=[opendata.POOL_CHLORINE_LD])
 
 
 CSI_PAGE = "pool/csi-calculator.html"
+ACID_PAGE_PATH = "pool/muriatic-acid-calculator.html"
 BALANCE_SRC = '<a href="https://www.troublefreepool.com/threads/csi-formula.19688/">Trouble Free Pool forum, the CSI formula used by Pool Math</a>'
 FORMULAS_REPO = "https://github.com/andronaft/pool-chemistry-formulas"
 
@@ -842,9 +844,87 @@ def build_csi():
             ("Can I check the formula?",
              f'Yes. The same formulas are open, with tests: <a href="{FORMULAS_REPO}">pool-chemistry-formulas on GitHub</a>.'),
         ], "t-pool", ("poolpro", "csi", POOL_PITCH), "csi", csi_form(), CSI_RESULT, "CSI charts and worked example",
-        extra=c.related("More pool tools", [("pool/how-much-chlorine-to-add.html", "How much chlorine to add"),
+        extra=c.related("More pool tools", [(ACID_PAGE_PATH, "Muriatic acid calculator"), ("pool/how-much-chlorine-to-add.html", "How much chlorine to add"),
                                             ("pool/pool-chemical-calculator.html", "Pool chemical calculator")]),
         embed=("pool-csi", 900), checked="29 November 2026")
+
+
+ACID_PAGE = ACID_PAGE_PATH
+
+
+def acid_form():
+    return (seg("aunit", "Volume unit", [("gal", "US gallons"), ("l", "Litres")])
+            + inp("avol", "Pool volume", "(US gallons)", "10000", True)
+            + inp("aph", "pH now", "", "8.0") + inp("ato", "pH you want", "", "7.5")
+            + inp("ata", "Total alkalinity", "(ppm)", "80") + inp("acya", "Stabilizer, CYA", "(ppm)", "40")
+            + inp("abor", "Borates", "(ppm)", "0")
+            + sel("astr", "Muriatic acid", [("31.45", "31.45 % (20° Baumé)", True), ("14.5", "14.5 %", False)], "(see the label)"))
+
+
+ACID_RESULT = rows("a-amt", "Muriatic acid, in total", [("a-first", "Add first"), ("a-ta", "Alkalinity afterwards"), ("a-note", "Next")]) \
+    + '<p class="note">An estimate from a model. Never add water to acid, never mix it with chlorine, wear goggles and gloves.</p>'
+
+ACID_SAFETY = f"""<section class="safety"><h2>Before you add acid</h2><ul>
+<li><b>The product label comes first.</b> Follow its directions and dose limits, even where this page says something different.</li>
+<li><b>Never mix acid with chlorine</b> or any other chemical, and never share a scoop or bucket between them: mixing releases toxic gas.</li>
+<li>Wear goggles and gloves, stand upwind, and keep children and pets away. Never add water to acid.</li>
+<li>Pour slowly into the pool water with the pump running. Add about half, let it circulate, test again.</li>
+<li>Store acid closed, upright and apart from chlorine.</li>
+</ul><p class="note">More on storing and handling pool chemicals: {CDC} (read {c.CHECKED}). If someone breathes fumes or gets acid on skin or in the eyes, call emergency services or poison control.</p></section>"""
+
+
+def floz(ml):
+    v = ml / 29.5735
+    return f"{v:.1f} fl oz" if v < 10 else f"{v:.0f} fl oz"
+
+
+def build_acid():
+    def dose(**kw):
+        args = dict(ph=8.0, target=7.5, ta=80, cya=40)
+        args.update(kw)
+        return m.acid_dose(**args)[0]
+
+    gal = 3.785411784
+    t1 = table("31.45 % muriatic acid for pH 8.0 to 7.5 in 10,000 US gallons, no borates", ["Total alkalinity", "CYA 0", "CYA 40", "CYA 80"],
+               [[f"{ta} ppm"] + [floz(dose(ta=ta, cya=cya)) for cya in (0, 40, 80)] for ta in (60, 80, 100, 120)],
+               src("PoolPro's carbonate, cyanurate and borate buffer model, open in "
+                   f'<a href="{FORMULAS_REPO}">pool-chemistry-formulas</a>', "29 November 2026")
+               + " A model, not a laboratory measurement.")
+    t2 = table("Borates change the dose most (TA 80, CYA 40, pH 8.0 to 7.5)", ["Borates", "Acid"],
+               [[f"{b} ppm", floz(dose(borates=b))] for b in (0, 30, 50)],
+               "Borate is a buffer of its own: it takes several times more acid to move the same pH.")
+    t3 = table("Same water by pool size (TA 80, CYA 40, pH 8.0 to 7.5)", ["Pool volume", "31.45 % acid", "14.5 % acid"],
+               [[f"{n(g)} gal", floz(dose(litres=g * gal)), floz(dose(litres=g * gal, strength=14.5))] for g in POOL_VOLUMES],
+               "The dose scales with the volume.")
+    after = m.acid_dose(8.0, 7.5, 80, 40)[1]
+    ex = guides.example("10,000 gallons, pH 8.0 to 7.5, TA 80, CYA 40", [
+        "Take the stabilizer's share out of the alkalinity reading: the rest is carbonate.",
+        "Work out the alkalinity the same water would have at pH 7.5.",
+        "The difference is what the acid has to remove.",
+    ], f"Result: about {floz(dose())} of 31.45 % acid in total, with alkalinity near {after:.0f} ppm afterwards. Add about half first and test again.")
+    answer = (f"to lower pH from 8.0 to 7.5 in 10,000 US gallons with total alkalinity 80 and CYA 40, it takes about {floz(dose())} of 31.45 % "
+              "muriatic acid, added in portions. Higher alkalinity, stabilizer or borates need more.")
+    c.page(
+        ACID_PAGE, "Muriatic Acid Calculator: How Much to Lower Pool pH | Free",
+        "Free pool acid calculator: how much muriatic acid lowers pH, from your pool's volume, pH, total alkalinity, stabilizer (CYA) and borates.",
+        "Pool", "Free pool tool", "Muriatic acid calculator: lower pool pH",
+        "The same pH reading can need very different amounts of acid. This calculator uses your alkalinity, stabilizer and borates too.",
+        answer, [t1, t2, t3, ex], [
+            ("How much muriatic acid do I need to lower pH from 8.0 to 7.5?",
+             f"In 10,000 US gallons with TA 80 and 31.45 % acid, the model gives about {floz(dose(cya=0))} with no stabilizer and {floz(dose())} at CYA 40. "
+             "Add about half, let the pump run, and test again."),
+            ("Why do other calculators give a different number?",
+             "Many use a formula fitted to pH, alkalinity and volume, without stabilizer as a separate buffer. Test kits, real acid strength and fill water differ too, "
+             "which is why the dose goes in portions."),
+            ("Does muriatic acid lower total alkalinity?",
+             "Yes. Every dose that lowers pH also lowers TA; the result shows the alkalinity to expect on the next test."),
+            ("Can I use this for dry acid?",
+             "No. These amounts are for liquid muriatic (hydrochloric) acid. Dry acid is sodium bisulfate and is dosed by weight."),
+            ("How long after adding acid can you swim?",
+             "Follow the product label. Let the pump circulate the water, test again, and swim only when pH is back in your normal range."),
+        ], "t-pool", ("poolpro", "acid", POOL_PITCH), "acid", acid_form(), ACID_RESULT, "Acid dose charts and worked example",
+        ACID_SAFETY, extra=c.related("More pool tools", [(CSI_PAGE, "CSI and LSI calculator"), ("pool/how-much-chlorine-to-add.html", "How much chlorine to add")]),
+        embed=("pool-acid", 900), checked="29 November 2026")
 
 
 def build():
@@ -859,6 +939,7 @@ def build():
     build_rebar()
     build_pool()
     build_csi()
+    build_acid()
 
 
 # Rows for the methodology page (trust.METHODS): (calculator, page, tables and formulas, assumptions, limits).
@@ -899,6 +980,12 @@ METHODS = [
       "LSI in Carrier's form, on the same carbonate alkalinity, with TDS the larger of 1,000 ppm and the salt reading. The same formulas as in the PoolPro app."],
      ["One sample, with the readings in ppm and the temperature of the water."],
      ["An index, not a dose and not a sanitation check.", "It is only as good as the test kit.", "The &plusmn;0.3 band is a convention."]),
+    ("Muriatic acid calculator", "pool/muriatic-acid-calculator.html",
+     ["Total alkalinity is split into carbonate, cyanurate (pKa 6.83) and borate (pKa 9.11); carbonate uses apparent pKa 6.3 and 10.2. The acid is the alkalinity difference between the two pH values.",
+      "Hydrochloric acid density taken as 1 + 0.005 &times; % strength. The same model as in the PoolPro app."],
+     ["Typical pool water near 25 &deg;C, and readings from one test."],
+     ["Not compared with a laboratory: add in portions and test again.", "Only for lowering pH with liquid muriatic acid; not for dry acid.",
+      "The product label and its largest single dose come first."]),
     ("Shift pattern calendars", "shifts/",
      ["Each rota is written out day by day and counted: hours per week = hours per cycle &divide; cycle days &times; 7; days off a year = days off per cycle &divide; cycle days &times; 365.25.",
       "The sequences are those of the ShiftWise app where it has the pattern, and of the sources named on each page (read 12 November 2026)."],

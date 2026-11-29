@@ -176,6 +176,7 @@ class BuiltSite(unittest.TestCase):
             app = {"6830185126": "electrician-calc", "6834753626": "poolpro"}[app_id]
             self.assertIn(f"<!-- app:{app} -->", self.html[name])
         self.assertIn("pool/csi-calculator.html", with_banner)
+        self.assertIn("pool/muriatic-acid-calculator.html", with_banner)
         self.assertIn("electrical/voltage-drop-calculator.html", with_banner)
         self.assertNotIn("hvac/superheat-subcooling-calculator.html", with_banner)
         self.assertNotIn("index.html", with_banner)
