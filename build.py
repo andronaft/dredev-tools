@@ -553,15 +553,21 @@ LIFT_BEFORE = re.compile(r'<section class="(?:guide|fulltable|prose)"')
 
 
 def lift_promo(body):
-    """Move the page's app block up to just before its first reference section (never down)."""
+    """Move the page's app block up to just before its first reference section (never down). A page without one
+    (a section hub: lists of links) gets the block after its first list."""
     m = PROMO_RE.search(body)
-    hero = body.find('<div class="hero">')
-    t = LIFT_BEFORE.search(body, hero if hero >= 0 else 0)
-    if not m or not t or t.start() >= m.start():
+    if not m:
         return body
-    block = m.group(0)
+    hero = max(body.find('<div class="hero">'), 0)
+    t = LIFT_BEFORE.search(body, hero)
+    at = t.start() if t else None
+    if at is None:
+        sections = [s.start() for s in re.finditer(r"<section\b", body[:m.start()]) if s.start() > hero]
+        at = sections[1] if len(sections) > 1 else None
+    if at is None or at >= m.start():
+        return body
     rest = body[:m.start()] + body[m.end():]
-    return rest[:t.start()] + block + "\n" + rest[t.start():]
+    return rest[:at] + m.group(0) + "\n" + rest[at:]
 
 
 def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="", lang="en", canonical=None, alternates=None):

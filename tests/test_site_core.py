@@ -109,6 +109,11 @@ class Shell(unittest.TestCase):
         self.assertEqual(out.count('class="promo"'), 1)
         # Never down: a block already above the reference part stays where it is.
         self.assertEqual(build.lift_promo(out), out)
+        # A hub with only lists of links: after the first list.
+        hub = ('<div class="hero">h</div><section>a</section><section>b</section><section>c</section>'
+               '<section class="promo">p</section>')
+        self.assertEqual(build.lift_promo(hub), '<div class="hero">h</div><section>a</section><section class="promo">p</section>\n'
+                                                '<section>b</section><section>c</section>')
 
     def test_free_line_only_for_apps_with_a_checked_line(self):
         self.assertIn("<b>Free here:</b>", build.free_line("hvac-charge"))
