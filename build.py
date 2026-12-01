@@ -570,8 +570,62 @@ def lift_promo(body):
     return rest[:at] + m.group(0) + "\n" + rest[at:]
 
 
+# Search results show about 60-65 characters of a title and about 155-160 of a description. Titles over 65 lose their
+# " | Free" tail first; the rest have a shorter title written here by hand, keyword first. Descriptions keep their whole
+# sentences up to 160 characters. NOT before 07.12.2026: the ASO session measures the store names until then.
+TITLE_MAX, DESC_MAX = 65, 160
+SHORT_TITLES = {
+    "index.html": "Dre Dev Tools: free HVAC, electrical, pool and hobby calculators",
+    "aquarium/ammonia-toxicity-chart.html": "Ammonia Toxicity Chart: Free NH₃ by pH and Temperature",
+    "concrete/rebar-size-chart.html": "Rebar Size Chart: #3 to #18 and 10M to 55M, Weight per Foot",
+    "electrical/index.html": "Electrical Calculators: Voltage Drop, Wire Size, Ampacity | Free",
+    "electrical/nec-edition-by-state.html": "NEC Edition by State (2026): The Electrical Code Each State Uses",
+    "electrical/uk/battery-runtime.html": "На скільки вистачить акумулятора чи ДБЖ: калькулятор (А·год, Вт)",
+    "embed/index.html": "Embed a Free Calculator on Your Site (iframe code)",
+    "embed/uk/index.html": "Безкоштовний калькулятор для сайту: АКБ, кабель, падіння напруги",
+    "hvac/bubble-point-vs-dew-point.html": "Bubble Point vs Dew Point: PT Charts for Blends (R-454B, R-407C)",
+    "hvac/compare/index.html": "Refrigerant Comparisons: R-454B vs R-410A, R-32 vs R-410A & more",
+    "hydroponics/vpd-chart.html": "VPD Chart and Calculator (kPa): Air and Leaf VPD by Temp and RH",
+    "pool/how-much-chlorine-to-add.html": "How Much Chlorine to Add to a Pool: by Gallons and Product",
+    "roofing/shingle-bundles-calculator.html": "How Many Bundles of Shingles per Square? Roofing Calculator",
+}
+
+
+def fit_title(path, title):
+    if len(title) <= TITLE_MAX:
+        return title
+    if path in SHORT_TITLES:
+        return SHORT_TITLES[path]
+    title = title.removesuffix(" | Free")
+    return title.replace("Calendar Generator, Hours", "Calendar, Hours")  # the shift pattern pages
+
+
+def fit_desc(desc):
+    """Whole sentences up to DESC_MAX; a first sentence longer than that is cut at a clause break near the end (else at a
+    word), with an ellipsis, as a search engine would cut it anyway."""
+    if len(desc) <= DESC_MAX:
+        return desc
+    out = ""
+    for s in re.split(r"(?<=[.!?])\s+", desc):
+        if len((out + " " + s).strip()) > DESC_MAX:
+            break
+        out = (out + " " + s).strip()
+    if out:
+        return out
+    cut = desc[:DESC_MAX - 1]
+    i = max(cut.rfind(", "), cut.rfind("; "), cut.rfind(": "), cut.rfind(" ("))
+    out = cut[:i] if i > DESC_MAX - 30 else cut[:cut.rfind(" ")]
+    # Never end on a word that needs the next one ("… and a…", "… how many 14…").
+    while re.search(r"(?i)\s(a|an|the|and|or|of|for|in|to|with|how|many|every|per|at|from|by|your|its|their|which|what|against|including|що|і|та|у|в|з|на|до|яка|який|скільки|\d+)$", out):
+        out = out[:out.rfind(" ")]
+    if out.count("(") > out.count(")"):  # no bracket left open
+        out = out[:out.rfind(" (")]
+    return out.rstrip(",;: (") + "…"
+
+
 def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="", lang="en", canonical=None, alternates=None):
     """[alternates]: (hreflang, url) pairs for the same page in other languages, x-default included."""
+    title, desc = fit_title(path, title), fit_desc(desc)
     body = even_headings(guide_line(path, lift_promo(body)))
     depth = path.count("/")
     rel = "../" * depth

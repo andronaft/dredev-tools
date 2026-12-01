@@ -143,6 +143,22 @@ class BuiltSite(unittest.TestCase):
     def setUpClass(cls):
         cls.html = {rel(p): p.read_text() for p in PAGES}
 
+    def test_titles_and_descriptions_fit_search_results(self):
+        import html as h
+        for name, text in self.html.items():
+            title = h.unescape(re.search(r"<title>(.*?)</title>", text, re.S).group(1))
+            self.assertLessEqual(len(title), build.TITLE_MAX, f"{name}: {title}")
+            m = re.search(r'<meta name="description" content="([^"]*)"', text)
+            if m:
+                self.assertLessEqual(len(h.unescape(m.group(1))), build.DESC_MAX, name)
+
+    def test_fit_desc_keeps_whole_sentences(self):
+        self.assertEqual(build.fit_desc("A" * 100 + ". " + "B" * 100 + "."), "A" * 100 + ".")
+        long = "Free chart for " + ", ".join(f"item {i}" for i in range(40))
+        out = build.fit_desc(long)
+        self.assertLessEqual(len(out), build.DESC_MAX)
+        self.assertTrue(out.endswith("…") and not out.endswith(",…"))
+
     def test_no_links_to_index_html(self):
         bad = [f"{name}: {m}" for name, text in self.html.items() for m in re.findall(r'href="[^"]*index\.html[^"]*"', text)]
         self.assertEqual(bad, [])
