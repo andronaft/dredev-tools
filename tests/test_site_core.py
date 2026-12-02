@@ -34,7 +34,7 @@ def graph(text):
 
 
 class StoreButtons(unittest.TestCase):
-    """config.json decides what the app button says: a store link once the app is live, the tester page before."""
+    """config.json decides what the app button says: a store link once the app is live, "Coming to Google Play" before."""
 
     def setUp(self):
         self.saved = copy.deepcopy(build.CFG["apps"]["hvac-charge"])
@@ -44,17 +44,21 @@ class StoreButtons(unittest.TestCase):
     def tearDown(self):
         build.CFG["apps"]["hvac-charge"] = self.saved
 
-    def test_closed_test_sends_people_to_the_tester_page(self):
+    def test_closed_test_says_coming_to_google_play(self):
+        # A closed test's public store page is a 404: no store link, no tester sign-up, an honest state instead.
         html = build.store_buttons("hvac-charge", "t")
-        self.assertIn("Become a tester, free", html)
-        self.assertIn('href="https://zhukovskyi.space/apps/hvac-charge/"', html)
+        self.assertIn('<span class="btn off">Coming to Google Play</span>', html)
         self.assertNotIn("play.google.com/store", html)
+        self.assertNotIn("Become a tester", html)
+        self.assertNotIn("forms.gle", html)
 
-    def test_apps_in_closed_test_keep_the_tester_button(self):
+    def test_apps_in_closed_test_have_no_store_link(self):
         # Fastwise, Water Buddy and SlabCalc are not on Google Play production yet: no store link for them.
         for key in ("fastwise", "water-buddy", "slabcalc"):
             self.assertFalse(build.CFG["apps"][key]["google_play_live"], key)
-            self.assertNotIn("play.google.com/store", build.store_buttons(key, "t"), key)
+            html = build.store_buttons(key, "t")
+            self.assertNotIn("play.google.com/store", html, key)
+            self.assertIn("Coming to Google Play", html, key)
 
     def test_google_play_live_switches_to_the_store_link(self):
         build.CFG["apps"]["hvac-charge"]["google_play_live"] = True
@@ -63,12 +67,13 @@ class StoreButtons(unittest.TestCase):
         self.assertIn("https://play.google.com/store/apps/details?id=com.andrii.hvaccharge", html)
         self.assertIn("utm_campaign%3Dpt-r-454b", html)
         self.assertNotIn("Become a tester", html)
-        self.assertNotIn("coming soon", html)
+        self.assertNotIn("Coming to Google Play", html)
 
     def test_app_store_url_adds_the_app_store_button(self):
         build.CFG["apps"]["hvac-charge"]["app_store_url"] = "https://apps.apple.com/app/id123456789"
         html = build.store_buttons("hvac-charge", "t")
         self.assertIn('href="https://apps.apple.com/app/id123456789">Download on the App Store', html)
+        self.assertIn("Coming to Google Play", html)  # on the App Store, not on Google Play yet
         self.assertNotIn("Become a tester", html)
 
     def test_live_app_on_the_site(self):
@@ -94,6 +99,26 @@ class Shell(unittest.TestCase):
             (2, "Free tools", "https://zhukovskyi.space/calculators/"),
             (3, "HVAC", "https://zhukovskyi.space/calculators/hvac/x.html"),
             (4, "R-32 PT Chart", "https://zhukovskyi.space/calculators/hvac/pt-chart/r-32.html")])
+
+    def test_app_block_moves_up_before_the_reference_part(self):
+        body = ('<div class="hero">h</div><div class="calc card">c</div><section class="guide">g</section>'
+                '<!-- app:x --><section class="promo">p</section><section class="faq">f</section>')
+        out = build.lift_promo(body)
+        self.assertLess(out.index('<!-- app:x --><section class="promo">'), out.index('<section class="guide">'))
+        self.assertGreater(out.index('<section class="promo">'), out.index('<div class="calc card">'))
+        self.assertEqual(out.count('class="promo"'), 1)
+        # Never down: a block already above the reference part stays where it is.
+        self.assertEqual(build.lift_promo(out), out)
+        # A hub with only lists of links: after the first list.
+        hub = ('<div class="hero">h</div><section>a</section><section>b</section><section>c</section>'
+               '<section class="promo">p</section>')
+        self.assertEqual(build.lift_promo(hub), '<div class="hero">h</div><section>a</section><section class="promo">p</section>\n'
+                                                '<section>b</section><section>c</section>')
+
+    def test_free_line_only_for_apps_with_a_checked_line(self):
+        self.assertIn("<b>Free here:</b>", build.free_line("hvac-charge"))
+        self.assertIn("all refrigerants", build.free_line("hvac-charge"))  # the web calculators stay free in full
+        self.assertEqual(build.free_line("no-such-app"), "")
 
     def test_lastmod_moves_only_when_the_content_changes(self):
         saved, today = copy.deepcopy(build.LASTMOD), build.TODAY

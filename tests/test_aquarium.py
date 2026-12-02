@@ -178,7 +178,7 @@ class Pages(unittest.TestCase):
             self.assertIn(f"<loc>{build.BASE}/{path}</loc>", sitemap)
             self.assertIn(f'href="../{path}"', hub)
             self.assertIn(f'href="{path}"', page("index.html"))
-            self.assertIn("<h3>TankLog: Aquarium Log &amp; Dosing</h3>", h)
+            self.assertRegex(h, r"<h[23]>TankLog: Aquarium Log &amp; Dosing</h[23]>")  # h2 once the block sits right under the calculator
             self.assertIn(f'{build.CFG["developer_site"]}/apps/tanklog/', h)
             self.assertIn('href="../aquarium/"', h)  # the category menu
         methods = page("methodology.html")

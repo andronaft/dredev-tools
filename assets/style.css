@@ -139,6 +139,7 @@ input[aria-invalid="true"] { border-color: var(--bad); }
 .promo img.icon, .appicon { width: 72px; height: 72px; border-radius: 18px; }
 .promo h3, .promo h2 { margin: 0 0 4px; font-size: 1.17em; }
 .promo p { margin: 0 0 12px; color: var(--muted); }
+.promo p.freeline { color: var(--fg); font-size: 15px; }
 @media (max-width: 560px) { .promo { grid-template-columns: 1fr; } }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 11px 16px; border-radius: 12px; text-decoration: none; background: var(--accent); color: var(--accent-ink); border: 0; }

@@ -54,11 +54,13 @@ def app_promo(key, source, pitch):
         _icons[key] = B.image([f"{repo}/fastlane/metadata/android/en-US/images/icon.png"], f"{key}-icon.jpg", 192)
     icon = f'<img class="icon" src="{{rel}}{_icons[key]}" alt="" width="72" height="72">' if _icons[key] else ""
     url = f'{B.CFG["developer_site"]}/apps/{slug}/'
+    # These apps are in a closed test on Google Play (the public store page is a 404) and not on the App Store yet.
     return f"""<section class="promo">{icon}<div>
 <div class="eyebrow">The whole hobby, on your phone</div>
 <h3>{e(name)}</h3>
-<p>{e(pitch)}</p>
-<div class="btns"><a class="btn" href="{url}">See the app</a></div>
+<p>{e(pitch)} <a href="{url}">See what's inside</a>.</p>
+{B.free_line(key)}
+<div class="btns"><span class="btn off">Coming to Google Play</span></div>
 </div></section>"""
 
 

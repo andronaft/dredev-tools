@@ -546,9 +546,33 @@ def even_headings(html_text):
     return "".join(out)
 
 
+PROMO_RE = re.compile(r'(?:<!-- app:[\w-]+ -->)?<section class="promo">.*?</section>', re.S)
+# Where the app block goes: before the long reference part (worked examples, the full table, notes), so on a phone it
+# comes right after the answer and the calculator instead of at about three quarters of the page.
+LIFT_BEFORE = re.compile(r'<section class="(?:guide|fulltable|prose)"')
+
+
+def lift_promo(body):
+    """Move the page's app block up to just before its first reference section (never down). A page without one
+    (a section hub: lists of links) gets the block after its first list."""
+    m = PROMO_RE.search(body)
+    if not m:
+        return body
+    hero = max(body.find('<div class="hero">'), 0)
+    t = LIFT_BEFORE.search(body, hero)
+    at = t.start() if t else None
+    if at is None:
+        sections = [s.start() for s in re.finditer(r"<section\b", body[:m.start()]) if s.start() > hero]
+        at = sections[1] if len(sections) > 1 else None
+    if at is None or at >= m.start():
+        return body
+    rest = body[:m.start()] + body[m.end():]
+    return rest[:at] + m.group(0) + "\n" + rest[at:]
+
+
 def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="", lang="en", canonical=None, alternates=None):
     """[alternates]: (hreflang, url) pairs for the same page in other languages, x-default included."""
-    body = even_headings(guide_line(path, body))
+    body = even_headings(guide_line(path, lift_promo(body)))
     depth = path.count("/")
     rel = "../" * depth
     home = rel or "./"
@@ -646,24 +670,58 @@ def store_buttons(key, source, lang="en"):
         btns.append(f'<a class="btn" href="{c["app_store_url"]}">Download on the App Store</a>')
     if c["google_play_live"]:
         btns.append(f'<a class="btn" href="{play}">Get it on Google Play</a>')
-    if not btns:
-        uk = lang == "uk"
-        dev = f'{CFG["developer_site"]}/apps/{c.get("site_slug", key)}/'
-        if c["beta_group_url"]:
-            btns.append(f'<a class="btn" href="{c["beta_group_url"]}">Join the free Android beta</a>')
-        elif c.get("status") == "testing":
-            # Closed test on Google Play: the app page on the developer site walks through joining the testers group first.
-            btns.append(f'<a class="btn" href="{dev}">{"Стати тестером" if uk else "Become a tester, free"}</a>')
-            btns.append(f'<a class="btn ghost" href="{CFG["tester_signup"]}" target="_blank" rel="noopener">{"iPhone? Записатися" if uk else "iPhone? Sign up"}</a>')
-        else:
-            label = "Отримати ранній доступ" if uk else "Get early access"
-            btns.append(f'<a class="btn" href="{CFG["tester_signup"]}" target="_blank" rel="noopener">{label}</a>')
-        if c.get("status") == "testing":
-            soon = "Закритий тест у Google Play, App Store незабаром" if uk else "Closed test on Google Play &middot; App Store coming soon"
-        else:
-            soon = "App Store і Google Play: незабаром" if uk else "App Store &amp; Google Play: coming soon"
-        btns.append(f'<span class="btn off">{soon}</span>')
+    else:
+        # Not on Google Play for the public yet (a closed test answers 404 to everyone else): say so plainly,
+        # with no link that leads nowhere and no sign-up form. The App Store button above stays when the app is there.
+        btns.append(f'<span class="btn off">{"Скоро в Google Play" if lang == "uk" else "Coming to Google Play"}</span>')
     return f'<div class="btns">{"".join(btns)}</div>'
+
+
+# One line in every app block: what this site gives away and what the app adds. Only what the app's own store text
+# says (fastlane full_description on each app repo's origin/main, read 1 December 2026); "Pro" where the store text
+# says it is paid. The web calculators stay free in full (HVAC included, Andrii's decision of 12 November 2026).
+FREE_VS_APP = {
+    "hvac-charge": ("every calculator and chart on this site, all refrigerants, no sign-up",
+                    "works with no signal; Pro adds the refrigerant log, customer records and PDF reports"),
+    "electrician-calc": ("every calculator on this site, no sign-up",
+                         "works offline; saved projects with a PDF report (3 free, unlimited with Pro)"),
+    "coatcalc": ("coverage, kits and flake on this site, no sign-up",
+                 "your first PDF quote free; Pro adds saved jobs, more PDF quotes with your logo and invoices"),
+    "days-until": ("the countdown on this page",
+                   "a free home-screen widget, reminders and backups; Pro adds more widgets and themes"),
+    "poolpro": ("every dose calculator on this site, no sign-up",
+                "works offline, with a free test log and trends for one pool; Pro adds more pools, routes and client PDF reports"),
+    "roofcalc": ("these charts and calculators, no sign-up",
+                 "works offline, with one saved estimate and one PDF quote free; Pro adds every PDF quote and all saved estimates"),
+    "lye-calc": ("the full lye calculator, no sign-up",
+                 "works with no internet: 5 saved recipes and a batch log with cure reminders, free; Pro adds unlimited recipes and the recipe PDF"),
+    "slabcalc": ("slab volume, bags and the rebar chart on this site",
+                 "works offline, with your first job and its PDF order sheet free; Pro adds more jobs, rebar and forms"),
+    "ferment": ("these brewing calculators and charts",
+                "a batch journal with reminders that works offline (3 batches at a time free); Pro adds unlimited batches"),
+    "growlab": ("these charts and converters",
+                "a daily check with a log, two recipes and reminders, free and offline"),
+    "wickcalc": ("these wax and fragrance calculators",
+                 "3 saved candles with full prices, free; Pro adds every candle, price tags and a line sheet PDF"),
+    "dial-in": ("the ratio calculator",
+                "an unlimited shot log, the dial-in assistant and timers, free and offline; Pro adds more beans and grinders"),
+    "rowkeeper": ("the gauge and yarn calculators",
+                  "a row counter that follows your pattern, row alerts and hands-free counting (3 projects free)"),
+    "shiftwise": ("every rotation calendar on this site",
+                  "your own schedule with reminders, a widget and pay at your hourly rate, free; Pro adds night and overtime rates"),
+    "levain": ("the baker's percentage calculator",
+               "a starter and a bake plan with every reminder, free; Pro adds more starters, plans and an unlimited journal"),
+    "tanklog": ("these aquarium charts and calculators",
+                "works offline, with one tank and every test and reminder free; Pro adds more tanks and trend charts"),
+}
+
+
+def free_line(key):
+    """'Free here: … In the app: …' for an app block, or nothing for an app without a checked line."""
+    if key not in FREE_VS_APP:
+        return ""
+    web, app = FREE_VS_APP[key]
+    return f'<p class="freeline"><b>Free here:</b> {e(web)}. <b>In the app:</b> {e(app)}.</p>'
 
 
 def promo(key, source, pitch):
@@ -673,6 +731,7 @@ def promo(key, source, pitch):
 <div class="eyebrow">The whole job, on your phone</div>
 <h3>{e(c["name"])}</h3>
 <p>{e(pitch)} <a href="{app_href(key)}">See what's inside</a>.</p>
+{free_line(key)}
 {store_buttons(key, source)}
 </div></section>"""
 
