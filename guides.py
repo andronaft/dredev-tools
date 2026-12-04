@@ -178,7 +178,37 @@ def wire_guide():
                      f"{awg(c)} copper or {awg(a)} aluminum with 75 °C terminations (NEC Table 310.16, 30 °C ambient, "
                      f"up to 3 current-carrying conductors).{nm} At full load on 240 V, {awg(c)} copper reaches a 3 % voltage drop "
                      f"at about {fmt(max_feet(c, amps, 240))} ft one way; longer runs need a larger size."))
-    return ans, guide("Wire size chart and worked example", [tbl, ex]), faqs
+    steps = ("<h3>How this NEC wire size calculator picks a size</h3><ol class=\"steps\">"
+             "<li><strong>Design current.</strong> A continuous load (3 hours or more: EV chargers, water heaters, heat strips) is multiplied "
+             "by 125 % (NEC 210.19(A)(1) for branch circuits, 215.2 for feeders). Other loads are taken as they are.</li>"
+             "<li><strong>Breaker.</strong> The next standard size at or above the design current, from NEC 240.6(A).</li>"
+             "<li><strong>Ampacity column.</strong> Table 310.16 has 60 °C, 75 °C and 90 °C columns. The wire can be used only up to the lowest "
+             "temperature rating in the circuit: the terminals (110.14(C), usually 75 °C on breakers over 100 A and on most equipment) "
+             "or the cable type (NM-B and UF-B are held to 60 °C by 334.80 and 340.80).</li>"
+             "<li><strong>Small conductor rule.</strong> 240.4(D) caps the breaker on 14, 12 and 10 AWG copper at 15, 20 and 30 A whatever "
+             "the table says, so a 35 A table value for 10 AWG still means a 30 A breaker.</li>"
+             "<li><strong>Voltage drop.</strong> If you give a length, the size goes up until the drop at full load is no more than 3 % "
+             "(the NEC informational note in 210.19). This is a recommendation, not a code rule, but long runs fail without it.</li></ol>"
+             "<p>What the calculator does not do: ambient temperature above 30 °C and more than three current-carrying conductors in a "
+             "raceway lower the ampacity (310.15(B) and 310.15(C)(1)). The <a href=\"{rel}electrical/ampacity-chart-nec-310-16.html\">ampacity "
+             "chart</a> has both factor tables, and the Electrician Calc app applies them for you.</p>")
+
+    cont_rows = []
+    for amps in (16, 24, 32, 40, 48, 64, 80):
+        cu, _, ocpd, _ = wire_size(amps, "thhn", "cu", cont=True)
+        al, _, _, _ = wire_size(amps, "thhn", "al", cont=True)
+        cont_rows.append([f"{amps} A", f"{amps * 1.25:g} A", f"{ocpd} A", awg(cu), awg(al) if al else "–"])
+    t_cont = table("Continuous loads: EV chargers, water heaters, heat (125 %)",
+                   ["Continuous load", "× 125 %", "Breaker", "Copper THHN (75 °C)", "Aluminum (75 °C)"], cont_rows,
+                   "A 48 A Level 2 EV charger is the common case: 60 A breaker and 6 AWG copper. Check the charger's manual, which can ask for more.")
+    faqs += [("What is NEC Table 310.16?",
+              "The NEC table of allowable ampacities for insulated copper and aluminum conductors rated up to 2,000 V, with no more than three "
+              "current-carrying conductors in a raceway, cable or earth, at 30 °C ambient. Editions before 2002 wrote it Table 310-16; "
+              "the 2011, 2014 and 2017 editions moved it to Table 310.15(B)(16), and the 2020 edition made it Table 310.16 again."),
+             ("What size wire for a 48 amp EV charger?",
+              f"{awg(wire_size(48, 'thhn', 'cu', cont=True)[0])} copper on a {wire_size(48, 'thhn', 'cu', cont=True)[2]} A breaker: an EV charger "
+              "is a continuous load, so the circuit is sized for 125 % of 48 A = 60 A (NEC 625.41 and 210.19).")]
+    return ans, guide("Wire size chart and worked example", [tbl, t_cont, steps, ex]), faqs
 
 
 def vd_guide():
@@ -217,7 +247,71 @@ def vd_guide():
              f"About {drop_volts('single', 'cu', mm2_of('10'), 30.48, 30):.1f} V: "
              f"{drop_volts('single', 'cu', mm2_of('10'), 30.48, 30) / 120 * 100:.1f} % at 120 V or "
              f"{drop_volts('single', 'cu', mm2_of('10'), 30.48, 30) / 240 * 100:.1f} % at 240 V (copper, one-way length).")]
-    return ans, guide("Voltage drop tables and worked example", [t1, t2, ex]), faqs
+    mv_rows = []
+    for mm2 in (1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50):
+        one = drop_volts("single", "cu", mm2, 1.0, 1.0, iec=True) * 1000
+        three = drop_volts("three", "cu", mm2, 1.0, 1.0, iec=True) * 1000
+        mv_rows.append([f"{mm2:g} mm²", f"{one:.1f}", f"{three:.1f}"])
+    t3 = table("Copper cable in mV per amp per metre (mV/A/m)", ["Cable", "Single phase (2 conductors)", "Three phase"], mv_rows,
+               "Volt drop = mV/A/m × amps × metres ÷ 1000. Worked out from the IEC 60364-5-52 Annex G resistivity this calculator uses "
+               "(0.0225 Ω·mm²/m, resistance only, unity power factor). The tabulated values in BS 7671 Appendix 4 for 70 °C thermoplastic "
+               "cable are within a few percent of these; use the table for your cable type when you certify an installation.")
+
+    uk_v = drop_volts("single", "cu", 4, 25, 32, iec=True)
+    uk_mv = drop_volts("single", "cu", 4, 1.0, 1.0, iec=True) * 1000
+    uk_fit = next(a for a in IEC if drop_volts("single", "cu", a, 40, 32, iec=True) / 230 * 100 <= 5)
+    ex_uk = example("32 A radial on 4 mm² copper, 230 V, 25 m (UK / IEC)", [
+        f"4 mm² copper is {uk_mv:.2f} mV/A/m for a single-phase circuit (table above).",
+        f"Volt drop = {uk_mv:.2f} × 32 A × 25 m ÷ 1000 = {uk_v:.2f} V, which is {uk_v / 230 * 100:.1f} % of 230 V.",
+        "The limit for a final circuit other than lighting is 5 % (11.5 V), and 3 % (6.9 V) for lighting, "
+        "for an installation supplied from the public low-voltage network.",
+        f"The same 32 A at 40 m on 4 mm² would be {drop_volts('single', 'cu', 4, 40, 32, iec=True) / 230 * 100:.1f} %: "
+        f"the first size that stays under 5 % there is {uk_fit:g} mm².",
+    ], f"Result: 4 mm² is fine at 25 m ({uk_v / 230 * 100:.1f} %), but a 40 m run needs {uk_fit:g} mm².")
+
+    formulas = ("<h3>Voltage drop formulas: single phase, three phase and DC</h3>"
+                "<ul><li><strong>Single phase and DC</strong> (current goes out and back): VD = 2 × I × L × R, "
+                "where R is the conductor resistance per metre (ρ ÷ A for a cable of A mm²) or, in NEC units, VD = 2 × K × I × L ÷ CM.</li>"
+                "<li><strong>Three phase</strong>, line to line: VD = √3 × I × L × R, or 1.732 × K × I × L ÷ CM. "
+                "The same cable on three phase drops about 13 % less than on single phase for the same current.</li>"
+                "<li><strong>AC with motors</strong>: the drop is I × L × (R cos φ + X sin φ). The reactance X matters only on large "
+                "cables and low power factor; on 16 mm² and smaller the resistance does almost all of it.</li>"
+                "<li><strong>Percent</strong>: VD ÷ supply voltage × 100. The same volts are half the percentage at 240 V as at 120 V, "
+                "which is why low-voltage DC runs need much thicker wire.</li></ul>")
+    faqs += [("What voltage drop is allowed in the UK?",
+              "BS 7671 Appendix 4 gives 3 % for lighting and 5 % for other uses in an installation supplied from the public low-voltage "
+              "network, the same figures as IEC 60364-5-52. On 230 V that is 6.9 V and 11.5 V."),
+             ("How do I calculate voltage drop with mm² cable?",
+              f"Single phase: VD = 2 × I × L × ρ ÷ A, with ρ = 0.0225 Ω·mm²/m for copper. For 16 A over 20 m on 2.5 mm²: "
+              f"2 × 16 × 20 × 0.0225 ÷ 2.5 = {drop_volts('single', 'cu', 2.5, 20, 16, iec=True):.2f} V, "
+              f"{drop_volts('single', 'cu', 2.5, 20, 16, iec=True) / 230 * 100:.1f} % of 230 V."),
+             ("Is three-phase voltage drop lower than single phase?",
+              "Per amp, yes: the factor is √3 (1.732) instead of 2, so the same cable and current drop about 13 % less. "
+              "The percentage is lower again because it is taken of 400 V or 480 V instead of 230 V or 240 V.")]
+    return ans, guide("Voltage drop tables and worked example", [t1, t2, t3, formulas, ex, ex_uk]), faqs
+
+
+def mm2_to_awg(a):
+    """mm² to AWG exactly as fromMm2() in calc.js: (smallest NEC size that is not smaller, closest NEC size)."""
+    sizes = [(s, c * MM2_PER_CMIL) for s, c in NEC]
+    up = next((s for s, m in sizes if m >= a - 1e-9), None)
+    near = sizes[0]
+    for x in sizes:  # first of two equally close sizes wins, as in calc.js
+        if abs(x[1] - a) < abs(near[1] - a):
+            near = x
+    return up, near[0]
+
+
+def awg_diameter_mm(size):
+    """Diameter of a solid round conductor of that area (stranded wire is a little larger overall)."""
+    return math.sqrt(dict(NEC)[size]) / 1000 * 25.4
+
+
+def gauge_formula(n):
+    """ASTM B258 gauge formula, d = 0.005 in × 92^((36 − n) / 39): (mm², diameter in mm). Used only for the thin gauges
+    below 18 AWG, which NEC Chapter 9 Table 8 does not list."""
+    d_in = 0.005 * 92 ** ((36 - n) / 39)
+    return (d_in * 1000) ** 2 * MM2_PER_CMIL, d_in * 25.4
 
 
 def awg_guide():
@@ -225,13 +319,53 @@ def awg_guide():
     for s, cmil in NEC:
         mm2 = cmil * MM2_PER_CMIL
         nxt = next((a for a in IEC if a >= mm2 - 1e-9), None)
-        rows.append([awg(s), f"{mm2:.2f} mm²", f"{fmt(cmil)}", f"{nxt:g} mm²" if nxt else "–"])
-    t = table("AWG and kcmil to mm² (NEC Chapter 9, Table 8)", ["Size", "mm²", "Circular mils", "Next IEC size up"], rows)
-    ans = answer("14 AWG = 2.08 mm², 12 AWG = 3.31 mm², 10 AWG = 5.26 mm², 8 AWG = 8.37 mm² and 6 AWG = 13.3 mm². "
-                 "1 circular mil = 0.000507 mm². When you swap metric cable for AWG wire, pick the size that is not smaller.")
+        rows.append([awg(s), f"{mm2:.2f} mm²", f"{fmt(cmil)}", f"{awg_diameter_mm(s):.2f} mm", f"{nxt:g} mm²" if nxt else "–"])
+    t = table("AWG and kcmil to mm² (NEC Chapter 9, Table 8)", ["Size", "mm²", "Circular mils", "Diameter (solid)", "Next IEC size up"], rows,
+              "Diameter is that of a solid round conductor of the same area. Stranded wire of the same size is a little thicker overall "
+              "and the insulation adds more, so measure the copper, not the jacket.")
+
+    rev = []
+    for a in IEC:
+        up, near = mm2_to_awg(a)
+        rev.append([f"{a:g} mm²", awg(near), f"{mm2_of(near):.2f} mm²", awg(up) if up else "over 500 kcmil"])
+    t_rev = table("mm² to AWG: metric cable sizes and their AWG equivalents", ["Metric size", "Closest AWG", "Its area", "Smallest AWG not smaller"], rev,
+                  "To replace a metric cable with AWG wire, take the last column: the closest size can be smaller than the cable it replaces. "
+                  "Then check ampacity and voltage drop for the circuit, because the two systems rate cables under different rules.")
+
+    thin = []
+    for n in (20, 22, 24, 26, 28, 30):
+        mm2, d = gauge_formula(n)
+        thin.append([f"{n} AWG", f"{mm2:.3f} mm²", f"{d:.3f} mm"])
+    t_thin = table("Thin gauges: 20 to 30 AWG", ["Size", "mm²", "Diameter"], thin,
+                   "NEC Table 8 stops at 18 AWG. These come from the ASTM B258 gauge formula, d = 0.127 mm × 92<sup>(36 − n) / 39</sup>, "
+                   f"which gives 18 AWG as {gauge_formula(18)[0]:.3f} mm² against the NEC's {mm2_of('18'):.3f} mm². "
+                   "Use them for signal, speaker and electronics wire, not for branch circuits.")
+
+    two, eighteen = mm2_of("2"), mm2_of("18")
+    up25, near25 = mm2_to_awg(2.5)
+    how = ("<h3>How to convert AWG to mm²</h3>"
+           "<p>The NEC gives every size as an area in circular mils (cmil), the area of a circle 1 mil (0.001 in) across. "
+           "Multiply by 0.000506707 to get square millimetres:</p>"
+           f"<ul><li>2 AWG = 66,360 cmil × 0.000506707 = <strong>{two:.2f} mm²</strong>. The next metric size up is 35 mm²; 25 mm² is smaller.</li>"
+           f"<li>18 AWG = 1,620 cmil × 0.000506707 = <strong>{eighteen:.3f} mm²</strong>, so 1 mm² is the metric size that is not smaller.</li>"
+           "<li>kcmil sizes are thousands of circular mils: 250 kcmil = 250,000 cmil = 126.7 mm².</li></ul>"
+           f"<p>Going the other way, divide mm² by 0.000506707 to get circular mils. 2.5 mm² is {2.5 / MM2_PER_CMIL:,.0f} cmil, "
+           f"between 14 AWG (4,110) and 12 AWG (6,530). The closest is {awg(near25)}, but the size that is not smaller is {awg(up25)}.</p>"
+           "<p>Smaller gauge numbers are thicker wire, and every 3 gauge numbers the area roughly doubles: 11 AWG has about twice the copper of 14 AWG.</p>")
+    ans = answer(f"18 AWG = {eighteen:.2f} mm², 14 AWG = 2.08 mm², 12 AWG = 3.31 mm², 10 AWG = 5.26 mm², 8 AWG = 8.37 mm², "
+                 f"6 AWG = 13.3 mm² and 2 AWG = {two:.1f} mm². 1 circular mil = 0.000507 mm². "
+                 "When you swap metric cable for AWG wire, pick the size that is not smaller.")
     faqs = [("What is 6 mm² in AWG?", "6 mm² sits between 10 AWG (5.26 mm²) and 8 AWG (8.37 mm²). The closest AWG that is not smaller is 8 AWG."),
-            ("What is 4 AWG in mm²?", "4 AWG is 41,740 circular mils, which is 21.2 mm². The next IEC size up is 25 mm².")]
-    return ans, guide("AWG to mm² chart", [t]), faqs
+            ("What is 4 AWG in mm²?", "4 AWG is 41,740 circular mils, which is 21.2 mm². The next IEC size up is 25 mm²."),
+            ("What is 2 AWG in mm²?", f"2 AWG is 66,360 circular mils, which is {two:.1f} mm². The next standard metric size up is 35 mm²."),
+            ("What is 18 AWG in mm²?", f"18 AWG is 1,620 circular mils, which is {eighteen:.2f} mm², about {awg_diameter_mm('18'):.2f} mm across. "
+                                       "The metric size that is not smaller is 1 mm²."),
+            ("What is 2.5 mm² in AWG?", f"2.5 mm² is between 14 AWG (2.08 mm²) and 12 AWG (3.31 mm²). The closest AWG is {awg(near25)}; "
+                                        f"the AWG that is not smaller is {awg(up25)}, the one to use when you replace a 2.5 mm² cable."),
+            ("Why do AWG and mm² sizes never match exactly?", "AWG is a geometric series of diameters (each gauge is 92<sup>1/39</sup> times thinner "
+                                                               "than the one before), while IEC 60228 metric sizes are round areas in mm². The two series "
+                                                               "were never aligned, so a converted size always falls between two sizes of the other system.")]
+    return ans, guide("AWG to mm² chart", [t, t_rev, how, t_thin]), faqs
 
 
 # ---------- coatings ----------

@@ -193,8 +193,8 @@ def build_gravity():
     result = rows("b-main", "Converted", [("b-sg", "Specific gravity"), ("b-deg", "Degrees Brix / Plato"), ("b-pts", "Gravity points"),
                                           ("b-abv", "Potential ABV, to 1.000"), ("b-hall", "Potential ABV, Hall formula")])
     c.page(
-        "brewing/brix-plato-sg-chart.html", "Brix to SG Chart and Converter: Brix, Plato and Specific Gravity | Free",
-        "Free Brix, Plato and specific gravity converter with a chart from 0 to 40 °Bx: SG, gravity points and potential alcohol, checked against the NBS sucrose table.",
+        "brewing/brix-plato-sg-chart.html", "Brix to SG and Alcohol, Plato to SG: Chart and Converter",
+        "Free Brix to SG, Plato to SG and Brix to potential alcohol converter with a chart from 0 to 40 °Bx, checked against the NBS sucrose table.",
         "Brewing", "Free brewing chart", "Brix, Plato and SG chart",
         "Convert degrees Brix or Plato to specific gravity and back, with gravity points and the alcohol a must can reach if it ferments dry.",
         answer, [t1, t2, t3, ex], [
