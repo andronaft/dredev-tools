@@ -504,12 +504,12 @@ that refrigerant: they show the arithmetic and are not charging targets.</p>
 {hvac_links(b, MAIN_CALC)}
 <p class="note">{HVAC_NOTE}</p>
 """
-    desc = (f"Free superheat and subcooling calculator with PT lookup for {n} refrigerants, including R-454B, R-32, R-410A, R-22, "
-            "R-134a and R-404A. Dew and bubble points from published PT charts.")
+    desc = (f"Free superheat and subcooling calculator app in your browser, with PT lookup for {n} refrigerants: R-454B, R-32, R-410A, R-22, "
+            "R-134a, R-404A and more. Works on a phone, no sign-up.")
     scripts = (f"<script>window.HVAC_EXAMPLES = {examples_json(b, b.PT)};"
                f"window.HVAC_PAGES = {json.dumps({rid: 'superheat-calculator/' + slug(rid) + '.html' for rid in OWN_PAGES}, separators=(',', ':'))};</script>"
                f'<script src="{REL}assets/pt-data.js"></script><script src="{REL}assets/calc.js"></script>' + JS)
-    b.shell(path, f"Superheat & Subcooling Calculator: {n} Refrigerants, Free", desc, body, "t-hvac", "hvac",
+    b.shell(path, f"Superheat & Subcooling Calculator: Free Web App, {n} Refrigerants", desc, body, "t-hvac", "hvac",
             [b.webapp_ld("Superheat & Subcooling Calculator", path, f"Superheat, subcooling and PT lookup for {n} refrigerants."), faq_ld], scripts)
     # The embed copy (calcs_common.embed_copy): the same fields and scripts; the links under the select are absolute
     # because the copy lives in embed/ and is shown on other sites.
