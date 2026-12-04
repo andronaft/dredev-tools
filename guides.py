@@ -326,11 +326,14 @@ def awg_guide():
 
     rev = []
     for a in IEC:
+        if a < mm2_of("18") * 0.95:
+            continue  # thinner than the NEC table starts: see the thin gauges table
         up, near = mm2_to_awg(a)
         rev.append([f"{a:g} mm²", awg(near), f"{mm2_of(near):.2f} mm²", awg(up) if up else "over 500 kcmil"])
     t_rev = table("mm² to AWG: metric cable sizes and their AWG equivalents", ["Metric size", "Closest AWG", "Its area", "Smallest AWG not smaller"], rev,
                   "To replace a metric cable with AWG wire, take the last column: the closest size can be smaller than the cable it replaces. "
-                  "Then check ampacity and voltage drop for the circuit, because the two systems rate cables under different rules.")
+                  "Then check ampacity and voltage drop for the circuit, because the two systems rate cables under different rules. "
+                  f"0.5 mm² is thinner than the NEC table goes: it is closest to 20 AWG ({gauge_formula(20)[0]:.2f} mm², table below).")
 
     thin = []
     for n in (20, 22, 24, 26, 28, 30):
