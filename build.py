@@ -899,7 +899,7 @@ def build_vd():
 <div class="crumbs"><a href="{{rel}}index.html">Tools</a> › Electrical</div>
 <div class="hero"><div class="eyebrow">Free electrical tool</div>
 <h1>Voltage Drop Calculator</h1>
-<p class="lead">Voltage drop in volts and percent, the voltage at the load and the smallest wire that stays under 3 %. NEC (AWG) or IEC (mm²), copper or aluminum.</p>{ans}</div>
+<p class="lead">Voltage drop in volts and percent, the voltage at the load and the smallest wire that stays under 3 %. AWG (NEC) or mm² (IEC and UK), copper or aluminum, single phase, three phase or DC.</p>{ans}</div>
 
 {card}
 <p class="note">Battery, inverter or solar panel run? The <a href="{{rel}}electrical/dc-wire-size-calculator.html">DC wire size calculator</a> starts from watts and 12, 24 or 48 V.</p>
@@ -907,9 +907,10 @@ def build_vd():
 {guide_html}
 {promo("electrician-calc", "vd-calc", "Wire size with ampacity and derating, panel planner, motors, solar and 21 calculators with step-by-step working and PDF reports.")}
 {faq_html}
+{pages_electrical.elec_links(path)}
 """
-    shell(path, "Voltage Drop Calculator (NEC & IEC) | AWG and mm², Free",
-          "Free voltage drop calculator for AWG and mm² wire, copper or aluminum, single phase, three phase and DC. Shows % drop, load voltage and the minimum wire size.",
+    shell(path, "Voltage Drop Calculator (mm² & AWG): 1-Phase, 3-Phase, DC",
+          "Free voltage drop calculator for mm² or AWG cable, copper or aluminum, single phase, three phase and DC. % drop, load voltage and minimum size, NEC, IEC and UK limits.",
           body, "t-elec", "vd",
           [webapp_ld("Voltage Drop Calculator", path, "Voltage drop for NEC and IEC wire sizes."), faq_ld],
           '<script src="{rel}assets/calc.js"></script>')
@@ -996,7 +997,7 @@ def load_oils():
 
 
 def calc_page(path, title, desc, crumb, eyebrow, h1, lead, form, result, faq_items, theme, calc, promo_html="", extra_scripts="", note="", answer_guide=None,
-              embed=None, extra_ld=()):
+              embed=None, extra_ld=(), tail=""):
     """[embed] is (name, iframe height) for a calculator that also gets a bare copy for iframes (pages_embed.py)."""
     ans, guide_html, extra_faq = answer_guide or ("", "", [])
     faq_html, faq_ld = faq(faq_items + extra_faq)
@@ -1009,7 +1010,7 @@ def calc_page(path, title, desc, crumb, eyebrow, h1, lead, form, result, faq_ite
 {guide_html}
 {promo_html}
 {faq_html}
-"""
+""" + (f"{tail}\n" if tail else "")
     scripts = extra_scripts + '<script src="{rel}assets/calc.js"></script>'
     shell(path, title, desc, body, theme, calc, [webapp_ld(h1, path, desc), faq_ld, *extra_ld], scripts)
     if embed:
@@ -1019,9 +1020,9 @@ def calc_page(path, title, desc, crumb, eyebrow, h1, lead, form, result, faq_ite
 def build_more():
     calc_page(
         "electrical/awg-to-mm2.html", "AWG to mm² Converter (and mm² to AWG) | Wire Size Chart",
-        "Convert AWG and kcmil wire sizes to mm² and back, with circular mils and the next standard metric size. NEC Chapter 9 Table 8 areas.",
+        "AWG to mm² chart and converter, 30 AWG to 500 kcmil, and mm² to AWG for every metric cable size, with circular mils and diameter. NEC Chapter 9 Table 8.",
         "Electrical", "Free electrical tool", "AWG to mm² converter",
-        "American wire gauge and kcmil to square millimetres and back, with the next standard IEC size.",
+        "American wire gauge and kcmil to square millimetres and back, with the next standard IEC size. Charts for both directions are below.",
         """<div class="full"><label for="awg">Wire size (AWG / kcmil)</label><select id="awg"></select></div>
 <div class="full"><label for="mm2">Or enter mm²</label><input id="mm2" inputmode="decimal" value="4"></div>""",
         """<div class="eyebrow">AWG → mm²</div><div class="big" id="awg-mm2">–</div>
@@ -1032,12 +1033,12 @@ def build_more():
         [("Is 2.5 mm² the same as 14 AWG?", "Close but not equal: 14 AWG is 2.08 mm² and 12 AWG is 3.31 mm². When you replace a metric cable with AWG wire, pick the size that is not smaller and check ampacity and voltage drop for your circuit."),
          ("Where do these numbers come from?", "Areas are from NEC Chapter 9, Table 8 (circular mils), converted with 1 cmil = 0.000506707 mm². Metric sizes are the IEC 60228 series.")],
         "t-elec", "awg", answer_guide=guides.awg_guide(), promo_html=promo("electrician-calc", "awg", "Cable size with ampacity and derating, voltage drop and 21 calculators for NEC and IEC."),
-        extra_ld=[opendata.AWG_LD])
+        extra_ld=[opendata.AWG_LD], tail=pages_electrical.elec_links("electrical/awg-to-mm2.html"))
 
     calc_page(
-        "electrical/wire-size-calculator.html", "Wire Size Calculator (NEC 310.16) | What Size Wire Do I Need?",
-        "Free NEC wire size calculator: breaker size, copper or aluminum conductor from Table 310.16 with 75 °C terminations, 125 % for continuous loads and an optional voltage drop check.",
-        "Electrical", "Free electrical tool", "Wire size calculator (NEC)",
+        "electrical/wire-size-calculator.html", "NEC Wire Size Calculator (Table 310.16): What Size Wire?",
+        "Free NEC wire sizing calculator: breaker and copper or aluminum conductor from Table 310.16, 75 °C terminations, 125 % for continuous loads, 240.4(D) and a voltage drop check.",
+        "Electrical", "Free electrical tool", "NEC wire size calculator",
         "The smallest copper or aluminum conductor for your load and breaker, by NEC Table 310.16, with an optional 3 % voltage drop check.",
         """<div><label for="amps">Load <small>(A)</small></label><input id="amps" inputmode="decimal" value="24"></div>
 <div><label for="wire">Wire type</label><select id="wire"><option value="nmb">NM-B (Romex)</option><option value="thhn" selected>THHN / THWN-2</option><option value="thwn">THW / THWN</option><option value="uf">UF-B</option></select></div>
@@ -1056,7 +1057,8 @@ def build_more():
         [("What size wire for a 30 amp breaker?", "With copper THHN and 75 °C terminations, 10 AWG (35 A at 75 °C, and 240.4(D) limits 10 AWG copper to 30 A). Long runs may need a larger size for voltage drop."),
          ("Why 125 % for continuous loads?", "NEC 210.19(A)(1) and 215.2 require conductors for continuous loads (3 hours or more, like EV chargers and water heaters) to carry 125 % of the continuous current."),
          ("Why does NM-B use the 60 °C column?", "NEC 334.80 limits NM cable ampacity to the 60 °C column, even though the conductors are rated 90 °C.")],
-        "t-elec", "wire", answer_guide=guides.wire_guide(), promo_html=promo("electrician-calc", "wire-size", "Full cable sizing with ambient and grouping derating, IEC and NEC, step-by-step working and PDF reports."))
+        "t-elec", "wire", answer_guide=guides.wire_guide(), promo_html=promo("electrician-calc", "wire-size", "Full cable sizing with ambient and grouping derating, IEC and NEC, step-by-step working and PDF reports."),
+        tail=pages_electrical.elec_links("electrical/wire-size-calculator.html"))
 
     calc_page(
         "pool/pool-chemical-calculator.html", "Pool Chemical Calculator: Chlorine, Baking Soda, Stabilizer, Salt",

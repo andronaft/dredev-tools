@@ -197,11 +197,11 @@ def ampacity_page(b):
 {elec_links(AMPACITY_PAGE)}
 <p class="note">{ELEC_NOTE}</p>
 """
-    desc = ("Ampacity chart from NEC Table 310.16 (2023): copper and aluminum, 14 AWG to 500 kcmil, 60/75/90 °C columns, "
+    desc = ("NEC Table 310.16 (formerly 310-16) ampacity chart, 2023: copper and aluminum, 14 AWG to 500 kcmil, 60/75/90 °C, "
             "with ambient and conductor-count correction factors and worked examples. Printable.")
     ld = dataset_ld(b, path, "Conductor ampacity chart (NEC Table 310.16)", desc, f"{NEC_EDITION}, Table 310.16",
                     [("Conductor size", "AWG or kcmil"), ("Allowable ampacity, copper", "A"), ("Allowable ampacity, aluminum", "A")], license=None)
-    b.shell(path, "Ampacity Chart: NEC Table 310.16 (Copper & Aluminum, 60/75/90 °C)", desc, body, "t-elec", None, [ld, faq_ld], JS)
+    b.shell(path, "NEC Table 310.16 Ampacity Chart (310-16): Copper & Aluminum", desc, body, "t-elec", None, [ld, faq_ld], JS)
 
 
 # ---------- wire size by amps and distance ----------
