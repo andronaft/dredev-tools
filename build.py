@@ -625,6 +625,14 @@ def fit_desc(desc):
 
 # Descriptions written to fit in 160 characters for pages whose own text is longer (fit_desc would cut it mid-sentence).
 SHORT_DESCS = {
+    'electrical/conduit-fill-chart.html': 'Conduit fill chart: how many THHN conductors from 14 AWG to 1/0 fit in 1/2 to 2 inch EMT and PVC Schedule 40 at 40 % fill, by NEC Chapter 9 (2023).',
+    'electrical/dc-wire-size-calculator.html': 'Free DC wire size calculator for solar and battery runs at 12, 24 or 48 V: wire size for 1 to 5 % voltage drop, with an ampacity check.',
+    'electrical/how-many-12-awg-wires-in-3-4-emt.html': 'How many 12 AWG THHN wires fit in 3/4 EMT by NEC conduit fill, the same for 10 AWG and 1/2 inch EMT, and how derating limits 20 A circuits.',
+    'electrical/voltage-drop-calculator.html': 'Free voltage drop calculator for mm² or AWG cable, copper or aluminum, single phase, three phase and DC, with NEC, IEC and UK limits.',
+    'hvac/bubble-point-vs-dew-point.html': 'Bubble point vs dew point on a PT chart: use dew for superheat and bubble for subcooling. A worked R-407C example and the glide of common blends.',
+    'hvac/pt-chart/index.html': 'Free pressure-temperature charts for 22 refrigerants, including the A2L refrigerants R-454B and R-32, with bubble and dew columns for blends.',
+    'hvac/superheat-calculator/r-32.html': 'Free R-32 superheat and subcooling calculator: worked examples, typical R-32 pressures and how its chart differs from R-410A and R-454B.',
+    'hvac/superheat-calculator/r-454b.html': 'Free R-454B superheat and subcooling calculator: dew point for superheat, bubble point for subcooling, with worked examples and typical pressures.',
     'electrical/uk/battery-runtime.html': 'Безкоштовний калькулятор: скільки годин пропрацює АКБ AGM, гель чи LiFePO4 через інвертор, скільки з неї корисних кВт·год і яким струмом заряджати.',
     'methodology.html': 'Which tables and editions the calculators use (NEC 2023, IEC 60364, Arkema PT charts, SoapCalc, Pool Math), what they assume and where they stop.',
     'coating/garage-floor-epoxy-calculator.html': 'Free garage floor epoxy calculator: gallons and kits for a 1, 2 or 3 car garage by system type, with coverage per gallon for each kind of epoxy.',
