@@ -278,9 +278,23 @@ def vd_guide():
                 "cables and low power factor; on 16 mm² and smaller the resistance does almost all of it.</li>"
                 "<li><strong>Percent</strong>: VD ÷ supply voltage × 100. The same volts are half the percentage at 240 V as at 120 V, "
                 "which is why low-voltage DC runs need much thicker wire.</li></ul>")
+    t_country = table("Voltage drop limits by country",
+                      ["Country", "Rules", "Limit", "At 230 V"],
+                      [["UK", "BS 7671 (18th edition), Appendix 4", "3 % lighting, 5 % other uses", "6.9 V / 11.5 V"],
+                       ["Ireland", "I.S. 10101 (National Rules, based on IEC 60364)", "IEC 60364-5-52: 3 % lighting, 5 % other uses", "6.9 V / 11.5 V"],
+                       ["Australia and New Zealand", "AS/NZS 3000, clause 3.6.2", "5 % from the point of supply to any point", "11.5 V"],
+                       ["South Africa", "SANS 10142-1", "5 % from the point of supply to any outlet or fixed appliance", "11.5 V (20 V on 400 V three phase)"],
+                       ["USA", "NEC 210.19 and 215.2 informational notes", "3 % branch circuit, 5 % feeder plus branch (a recommendation)", "–"]],
+                      "Figures for an installation supplied from the public low-voltage network. AS/NZS 3000 allows more where the supply "
+                      "comes from a substation on the premises. Check the current edition of your own rules before you certify: these "
+                      "are summaries, not the text of the standards. For all of them, pick IEC, mm² and 230 V (400 V three phase) above.")
     faqs += [("What voltage drop is allowed in the UK?",
-              "BS 7671 Appendix 4 gives 3 % for lighting and 5 % for other uses in an installation supplied from the public low-voltage "
+              "BS 7671 (the 18th edition) Appendix 4 gives 3 % for lighting and 5 % for other uses in an installation supplied from the public low-voltage "
               "network, the same figures as IEC 60364-5-52. On 230 V that is 6.9 V and 11.5 V."),
+             ("Can I use this voltage drop calculator in Ireland, New Zealand or South Africa?",
+              "Yes. Choose IEC, mm² and 230 V (400 V for three phase). Ireland's I.S. 10101 follows IEC 60364 (3 % lighting, 5 % other "
+              "uses); AS/NZS 3000 in New Zealand and Australia and SANS 10142-1 in South Africa allow 5 % from the point of supply to "
+              "any point of the installation, so count the drop of the mains and sub-mains too, not only the final circuit."),
              ("How do I calculate voltage drop with mm² cable?",
               f"Single phase: VD = 2 × I × L × ρ ÷ A, with ρ = 0.0225 Ω·mm²/m for copper. For 16 A over 20 m on 2.5 mm²: "
               f"2 × 16 × 20 × 0.0225 ÷ 2.5 = {drop_volts('single', 'cu', 2.5, 20, 16, iec=True):.2f} V, "
@@ -288,7 +302,7 @@ def vd_guide():
              ("Is three-phase voltage drop lower than single phase?",
               "Per amp, yes: the factor is √3 (1.732) instead of 2, so the same cable and current drop about 13 % less. "
               "The percentage is lower again because it is taken of 400 V or 480 V instead of 230 V or 240 V.")]
-    return ans, guide("Voltage drop tables and worked example", [t1, t2, t3, formulas, ex, ex_uk]), faqs
+    return ans, guide("Voltage drop tables and worked example", [t1, t2, t3, t_country, formulas, ex, ex_uk]), faqs
 
 
 def mm2_to_awg(a):

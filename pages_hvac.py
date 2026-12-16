@@ -255,6 +255,8 @@ def fact_rows(b, r, with_source=True):
 # ---------- PT chart page body (called from build.py) ----------
 
 TYPICAL_F = [70, 80, 90, 95, 105]
+# Refrigerants used mostly in freezers and coolers: their PT page also gets the suction pressures for those boxes.
+COLD_ROOM = {"R-404A", "R-507A", "R-448A", "R-449A", "R-407A", "R-452A"}
 
 
 def pt_page(b, rid, r):
@@ -288,6 +290,23 @@ def pt_page(b, rid, r):
     typ_html = (f'<section><h2>{rid} pressure at {", ".join(str(t) for t in typ[:-1])} and {typ[-1]} °F</h2>'
                 f'<p class="muted">Saturation pressure at common outdoor and condensing temperatures, straight from the chart below.</p>'
                 f'{table(typ_head, typ_rows)}</section>')
+
+    cold_html = ""
+    if rid in COLD_ROOM:
+        alias = rid.replace("-", "")
+        col = "dew" if two else "bubble"
+        rows = [[name, f"{t} °F", f"{f_to_c(t):.1f} °C", b.fmt_cell(printed(r, col, t))]
+                for name, t in (("Freezer, low end", -20), ("Walk-in or reach-in freezer", -10),
+                                ("Cooler, low end", 20), ("Walk-in cooler", 25)) if lo <= t <= hi]
+        if rows:
+            cold_html = (f'\n<section><h2>{rid} pressures for freezers and coolers</h2>'
+                         f'<div class="prose"><p>{rid} (also written {alias}) is mostly used in low- and medium-temperature '
+                         "refrigeration, so the suction side is where you read it most. Pick the row closest to the saturated suction "
+                         "temperature: the box temperature minus the evaporator TD (often 10 °F for a freezer, 10 to 15 °F for a cooler). "
+                         + ("These are the vapor (dew) pressures, the column for superheat. " if two else "")
+                         + "The equipment's data plate and the manufacturer's charging table decide the targets.</p></div>"
+                         + table(["Application", "Saturated suction", "°C", "Pressure, psig" + (" (dew)" if two else "")], rows)
+                         + "</section>")
 
     safety_note = b.SAFETY_NOTES.get(r["safety"], "")
     glide_p = (f"<p>{rid} is a zeotropic blend with temperature glide, so the chart has two columns: use the <b>vapor (dew)</b> column "
@@ -341,7 +360,7 @@ def pt_page(b, rid, r):
 <p class="answer"><strong>Quick answer:</strong> {ans}</p></div>
 {byline(f"Every pressure on this page is a cell of the {e(r['source'])}.")}
 {cta}
-{typ_html}
+{typ_html}{cold_html}
 <section><h2>{rid} at a glance</h2>{facts(fact_rows(b, r))}{cmp_html}</section>
 <section class="fulltable"><h2>Full {rid} pressure–temperature table</h2>
 <div class="prose">{glide_p}<p>Vacuum readings are shown in inches of mercury (″ Hg) below atmospheric pressure.</p></div>
