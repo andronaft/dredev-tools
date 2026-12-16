@@ -1,31 +1,31 @@
 {
  "https://zhukovskyi.space/calculators/": {
-  "hash": "53ca7e2c2cdd6c85",
-  "date": "2026-12-08"
+  "hash": "d26d885165cd9925",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/aquarium/": {
-  "hash": "ceac8f44b978db52",
-  "date": "2026-11-26"
+  "hash": "f357db31d267f4f7",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/aquarium/ammonia-toxicity-chart.html": {
-  "hash": "4590ecc3ef25ad79",
-  "date": "2026-12-08"
+  "hash": "6836d3f43febe8ab",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/aquarium/salinity-to-specific-gravity.html": {
-  "hash": "c29773a32a7473f2",
-  "date": "2026-12-08"
+  "hash": "571cedd65c54e8e6",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/bread/": {
-  "hash": "c2995750059e94b2",
-  "date": "2026-11-25"
+  "hash": "67588e7dc397181d",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/bread/bakers-percentage-calculator.html": {
-  "hash": "ae3ee8f683f4ed32",
-  "date": "2026-12-08"
+  "hash": "dfc4c0570f265eaf",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/brewing/": {
-  "hash": "3334180ced9eeab8",
-  "date": "2026-11-26"
+  "hash": "e6b12c8b28efc456",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/brewing/brix-plato-sg-chart.html": {
   "hash": "b56bb649d9c8208b",
@@ -40,56 +40,56 @@
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/candles/": {
-  "hash": "e8c034403571cd9b",
-  "date": "2026-11-25"
+  "hash": "fd7aa31cdef3c5bc",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/candles/candle-wax-calculator.html": {
   "hash": "47f2e551e24e8684",
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/candles/fragrance-load-calculator.html": {
-  "hash": "3ae11ca0f5a2d1c6",
-  "date": "2026-12-08"
+  "hash": "b922de52edbbedc7",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/changelog.html": {
   "hash": "6fed7f8d1129ac34",
   "date": "2026-11-29"
  },
  "https://zhukovskyi.space/calculators/coating/": {
-  "hash": "6ce9e7ad0a696bad",
-  "date": "2026-11-25"
+  "hash": "03efe883750578b5",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/coating/epoxy-coverage-calculator.html": {
   "hash": "0384ee8b938942f6",
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/coating/garage-floor-epoxy-calculator.html": {
-  "hash": "039ea58f0f08181a",
-  "date": "2026-12-08"
+  "hash": "9bedcb1abd8fa7c7",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/coffee/": {
-  "hash": "104e70e46c4a8c76",
-  "date": "2026-11-25"
+  "hash": "e8b67e16d7a25604",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/coffee/espresso-ratio-calculator.html": {
   "hash": "b862eec78a318543",
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/concrete/": {
-  "hash": "535eba0dd77188ea",
-  "date": "2026-11-26"
+  "hash": "93e57215264fbe61",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/concrete/concrete-slab-calculator.html": {
   "hash": "f1b0a1987d3dbd28",
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/concrete/rebar-size-chart.html": {
-  "hash": "52987f12000a80d6",
-  "date": "2026-12-08"
+  "hash": "1a5015e918b8b027",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/countdown/": {
-  "hash": "211bb6b718b12ea0",
-  "date": "2026-11-25"
+  "hash": "9143917bc66af1e2",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/countdown/christmas-countdown.html": {
   "hash": "85e646162622c3e4",
@@ -100,24 +100,24 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/electrical/12-awg-voltage-drop-per-foot.html": {
-  "hash": "a20ef8c68d7541fd",
-  "date": "2026-12-08"
+  "hash": "068dd98720711bf0",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/12v-dc-voltage-drop.html": {
   "hash": "00c0aade97cf7ef5",
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/electrical/ampacity-chart-nec-310-16.html": {
-  "hash": "1f3a76da1d24cb5c",
-  "date": "2026-12-08"
+  "hash": "64ef69f6beeb92ee",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/awg-to-mm2.html": {
   "hash": "2e98d20b3a1e90d9",
   "date": "2026-12-04"
  },
  "https://zhukovskyi.space/calculators/electrical/box-fill-nec-314-16.html": {
-  "hash": "9379e712f8ba5eb4",
-  "date": "2026-12-08"
+  "hash": "376fbd84856d8192",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/conduit-fill-chart.html": {
   "hash": "b99876bcf85e703a",
@@ -128,8 +128,8 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/electrical/ev-charger-wire-size.html": {
-  "hash": "e47fbe3face43c1b",
-  "date": "2026-12-08"
+  "hash": "2a459fc1d1774c56",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/how-many-12-awg-wires-in-3-4-emt.html": {
   "hash": "c56ba87ed7e31a07",
@@ -140,28 +140,28 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/electrical/three-phase-voltage-drop.html": {
-  "hash": "7c6c383d2232be38",
-  "date": "2026-12-08"
+  "hash": "09fd38b4bcf5f6c0",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/uk/battery-runtime.html": {
-  "hash": "00b34e65bc7da234",
-  "date": "2026-12-08"
+  "hash": "013258e23c58a9e8",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/voltage-drop-calculator.html": {
   "hash": "b539eef2577bd421",
   "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/wire-size-50-amp-sub-panel.html": {
-  "hash": "2ad7515ee34769e9",
-  "date": "2026-12-08"
+  "hash": "3bcabe2682af7b69",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/wire-size-by-amps-and-distance.html": {
-  "hash": "a8868d05025de9ba",
-  "date": "2026-12-08"
+  "hash": "60ab076137a182b2",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/electrical/wire-size-calculator.html": {
-  "hash": "26caa7571124e0dd",
-  "date": "2026-12-08"
+  "hash": "0ea760f95822e489",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/embed/": {
   "hash": "26cc7a7246fab1fd",
@@ -184,36 +184,36 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-32-vs-r-410a.html": {
-  "hash": "cce8ff43ccb7815b",
-  "date": "2026-12-08"
+  "hash": "a48ecc290cc05f1f",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-407c-vs-r-22.html": {
-  "hash": "00ba521519362602",
-  "date": "2026-12-08"
+  "hash": "120d532e2793968d",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-448a-vs-r-404a.html": {
-  "hash": "0f83465dce1253d4",
-  "date": "2026-12-08"
+  "hash": "6e77614efdf30784",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-448a-vs-r-449a.html": {
-  "hash": "20df43d4c1f8506f",
-  "date": "2026-12-08"
+  "hash": "8be1e04c13b1d1dd",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-449a-vs-r-404a.html": {
-  "hash": "8e7843199fb0f296",
-  "date": "2026-12-08"
+  "hash": "79b49f18193838cc",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-454b-vs-r-32.html": {
-  "hash": "fc82afa2f99af1d3",
-  "date": "2026-12-08"
+  "hash": "ed0e3c1bd782b759",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-454b-vs-r-410a.html": {
-  "hash": "5bc355d05c3cfee4",
-  "date": "2026-12-08"
+  "hash": "3cfc218574897f24",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-513a-vs-r-134a.html": {
-  "hash": "f2f266b04b488458",
-  "date": "2026-12-08"
+  "hash": "09af3062dd2a4170",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/how-to-charge-r-454b-by-subcooling.html": {
   "hash": "ab80e141dbe95859",
@@ -316,20 +316,20 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/hvac/superheat-calculator/r-134a.html": {
-  "hash": "26b9360c05f2e0ac",
-  "date": "2026-12-08"
+  "hash": "d705a84fe305311d",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/superheat-calculator/r-22.html": {
-  "hash": "14205597dde8a86c",
-  "date": "2026-12-08"
+  "hash": "d84fb3469e622292",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/superheat-calculator/r-32.html": {
   "hash": "a4a19f0ec4fe1285",
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/hvac/superheat-calculator/r-404a.html": {
-  "hash": "6f586ac834dcb8c8",
-  "date": "2026-12-08"
+  "hash": "d8f40375b26d0fe1",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/superheat-calculator/r-410a.html": {
   "hash": "47f7ceb50c6612e1",
@@ -348,24 +348,24 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/hydroponics/": {
-  "hash": "9c1b501d77cc3520",
-  "date": "2026-11-26"
+  "hash": "feff1f8964c6e8b5",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hydroponics/ec-chart-by-crop.html": {
   "hash": "5d0864a332b39379",
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/hydroponics/ec-to-ppm-converter.html": {
-  "hash": "a5309d5e52dd697a",
-  "date": "2026-12-08"
+  "hash": "6b245eb2f8745307",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hydroponics/vpd-chart.html": {
-  "hash": "4deb6dad25f277e3",
-  "date": "2026-12-08"
+  "hash": "6141be60f51bd011",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/knitting/": {
-  "hash": "8ffde4915c974f7a",
-  "date": "2026-11-25"
+  "hash": "73c86eb2c7ed4bdd",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/knitting/gauge-calculator.html": {
   "hash": "d0828a8d7291c89d",
@@ -376,20 +376,20 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/methodology.html": {
-  "hash": "f75f685fe1ad2ad5",
-  "date": "2026-12-08"
+  "hash": "f4588fe65b8ac323",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/pool/": {
-  "hash": "29927ac177bf1c10",
-  "date": "2026-11-29"
+  "hash": "f9e1cd984d86f77c",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/pool/csi-calculator.html": {
   "hash": "4ac8c183f3125ecd",
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/pool/how-much-chlorine-to-add.html": {
-  "hash": "eef483618b58889c",
-  "date": "2026-12-08"
+  "hash": "0b17e3bc4dd5b834",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/pool/muriatic-acid-calculator.html": {
   "hash": "26283c130d582ed6",
@@ -400,8 +400,8 @@
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/roofing/": {
-  "hash": "bc7822bf345b7431",
-  "date": "2026-11-25"
+  "hash": "2877c3140d6b89b8",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/roofing/roof-pitch-multiplier-chart.html": {
   "hash": "e48a38d6835d3b5c",
@@ -412,8 +412,8 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/shifts/": {
-  "hash": "365dfd5b7d8b270a",
-  "date": "2026-12-08"
+  "hash": "0e9b21fbc2b14245",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/shifts/2-2-3-pitman.html": {
   "hash": "8c1fc19973b02c6d",
@@ -424,8 +424,8 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/shifts/4-on-3-off.html": {
-  "hash": "975fa6cd5b59f44f",
-  "date": "2026-12-08"
+  "hash": "36df07000afc5455",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/shifts/4-on-4-off.html": {
   "hash": "59835c84625457eb",
@@ -440,12 +440,12 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/shifts/public-holidays-and-rest.html": {
-  "hash": "2a58e28507543339",
-  "date": "2026-12-08"
+  "hash": "87d8d82ca00de0f8",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/soap/": {
-  "hash": "4a087c175eae8aff",
-  "date": "2026-11-25"
+  "hash": "0f47c24e7658828c",
+  "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/soap/lye-calculator.html": {
   "hash": "1e9ef6febd0f84ca",

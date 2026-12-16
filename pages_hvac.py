@@ -1080,8 +1080,8 @@ def cmp_page(b, a, c):
 <p class="note">{HVAC_NOTE}</p>
 <p class="note print-only">{b.BASE}/{path} · checked {refdata.CHECKED}</p>
 """
-    desc = (f"{a} vs {c}: saturation pressures at the same temperatures from the published PT charts, the difference in psi, "
-            f"temperature glide, ASHRAE safety class and GWP, with sources.")
+    desc = (f"{a} vs {c}: saturation pressures side by side from the published PT charts, the psi difference, "
+            f"glide, ASHRAE safety class and GWP.")
     ld = dataset_ld(b, path, f"{a} vs {c} pressure comparison", desc, ra["source"],
                     [("Saturation temperature", "°F"), (f"{a} pressure", "psig"), (f"{c} pressure", "psig"), ("Pressure difference", "psi")])
     b.shell(path, f"{a} vs {c}: Pressure Difference, Glide and Safety Class", desc, body, "t-hvac", None, [ld, faq_ld], JS)

@@ -623,9 +623,39 @@ def fit_desc(desc):
     return out.rstrip(",;: (") + "…"
 
 
+# Descriptions written to fit in 160 characters for pages whose own text is longer (fit_desc would cut it mid-sentence).
+SHORT_DESCS = {
+    'electrical/uk/battery-runtime.html': 'Безкоштовний калькулятор: скільки годин пропрацює АКБ AGM, гель чи LiFePO4 через інвертор, скільки з неї корисних кВт·год і яким струмом заряджати.',
+    'methodology.html': 'Which tables and editions the calculators use (NEC 2023, IEC 60364, Arkema PT charts, SoapCalc, Pool Math), what they assume and where they stop.',
+    'coating/garage-floor-epoxy-calculator.html': 'Free garage floor epoxy calculator: gallons and kits for a 1, 2 or 3 car garage by system type, with coverage per gallon for each kind of epoxy.',
+    'electrical/three-phase-voltage-drop.html': 'Three-phase voltage drop formula (1.732 × K × I × L ÷ CM), with a chart of the longest run at 3 % for 208, 240 and 480 V, copper and aluminum.',
+    'electrical/wire-size-by-amps-and-distance.html': 'Wire size chart by amps and distance: copper and aluminum for 15 to 100 A over 25 to 300 ft at 120 and 240 V, by NEC 310.16 and a 3 % drop.',
+    'electrical/ampacity-chart-nec-310-16.html': 'NEC Table 310.16 ampacity chart (2023): copper and aluminum, 14 AWG to 500 kcmil at 60, 75 and 90 °C, with ambient and bundling corrections.',
+    'electrical/ev-charger-wire-size.html': 'EV charger wire size chart: breaker and copper wire for 32, 40, 48 and 80 A Level 2 chargers, with the 125 % continuous-load rule.',
+    'electrical/wire-size-calculator.html': 'Free NEC wire size calculator: breaker and copper or aluminum conductor from Table 310.16, 75 °C terminations and 125 % for continuous loads.',
+    'electrical/box-fill-nec-314-16.html': 'Box fill by NEC 314.16 (2023): volume per conductor from Table 314.16(B)(1), and what counts: devices, clamps, grounds and fixture studs.',
+    'electrical/12-awg-voltage-drop-per-foot.html': '12 AWG voltage drop per foot for copper and aluminum, the drop at 5 to 20 A over 25 to 200 ft at 120 V, and the longest run that stays in limits.',
+    'electrical/wire-size-50-amp-sub-panel.html': 'What size wire for a 50 amp sub panel: copper and aluminum feeders for 50, 60 and 100 A subpanels from 25 to 250 ft, with the voltage drop.',
+    'hvac/superheat-calculator/r-134a.html': 'Free R-134a superheat and subcooling calculator: worked medium-temperature examples, typical R-134a pressures and how to enter a vacuum reading.',
+    'concrete/rebar-size-chart.html': 'Rebar size chart for US #3 to #18, European Ø6 to Ø40 mm and Canadian 10M to 55M bars: diameter, area and weight per foot and per metre.',
+    'hvac/superheat-calculator/r-404a.html': 'Free R-404A superheat and subcooling calculator: a low-temperature worked example, typical pressures and what changes after a switch to R-448A.',
+    'hydroponics/ec-to-ppm-converter.html': 'Free EC to ppm converter for hydroponics: mS/cm or µS/cm to ppm on the 500, 640 and 700 scales and back, with a conversion chart.',
+    'hvac/superheat-calculator/r-22.html': 'Free R-22 superheat and subcooling calculator: worked examples, typical R-22 pressures and what changes after a retrofit to R-407C or R-427A.',
+    'hydroponics/vpd-chart.html': 'Free VPD chart and calculator: vapour pressure deficit in kPa for 15–35 °C and 30–90 % humidity, for the air and for a leaf 2 °C cooler.',
+    'candles/fragrance-load-calculator.html': 'Free fragrance load calculator for candles and wax melts: ounces or grams of fragrance oil for your wax weight and the load % you want.',
+    'bread/bakers-percentage-calculator.html': "Free sourdough calculator: flour, water, starter and salt from baker's percentages, by flour or total dough weight, with true hydration.",
+    'aquarium/salinity-to-specific-gravity.html': 'Aquarium salinity in ppt to specific gravity and back on the 25/25 °C, 20/20 °C and 60/60 °F scales, with a chart, from UNESCO EOS-80.',
+    'shifts/4-on-3-off.html': '4 on 3 off (4×10) shift pattern: a calendar for your own start date, average hours per week, days off per year and full weekends off.',
+    'aquarium/ammonia-toxicity-chart.html': "Free ammonia chart and calculator for aquariums and ponds: how much of your test kit's total ammonia is toxic NH₃ at your pH and temperature.",
+    'pool/how-much-chlorine-to-add.html': 'Free pool chlorine calculator: how much liquid chlorine, bleach, cal-hypo, dichlor or trichlor to add for your gallons and the ppm you need.',
+    'shifts/index.html': 'Free shift pattern calendars: 4 on 4 off, 2-2-3 Pitman, DuPont, 4 on 3 off, 3 on 3 off and Continental, with hours per week and days off.',
+    'shifts/public-holidays-and-rest.html': 'Minimum daily rest between shifts and public holiday rules in the UK, Ireland, Germany, Spain, France, Italy, Poland, the US, Ukraine and more.',
+}
+
+
 def shell(path, title, desc, body, theme="", calc=None, jsonld=None, scripts="", lang="en", canonical=None, alternates=None):
     """[alternates]: (hreflang, url) pairs for the same page in other languages, x-default included."""
-    title, desc = fit_title(path, title), fit_desc(desc)
+    title, desc = fit_title(path, title), fit_desc(SHORT_DESCS.get(path, desc))
     body = even_headings(guide_line(path, lift_promo(body)))
     depth = path.count("/")
     rel = "../" * depth
@@ -1235,6 +1265,12 @@ CALCS += calcs_more.HOME_CARDS  # hobby and trade calculators built by calcs_mor
 
 def build_home():
     calcs = CALCS
+    # One link per topic folder: its hub page (written by build_hubs) or its own index, so no hub is an orphan.
+    seen = {}
+    for p, tag, *_ in calcs:
+        if "/" in p and p.split("/")[0] not in HUB_SKIP:
+            seen.setdefault(p.split("/")[0], tag)
+    topics = " · ".join(f'<a href="{{rel}}{d}/index.html">{e(tag)}</a>' for d, tag in sorted(seen.items(), key=lambda x: x[1]))
     calc_cards = "".join(f'<a class="card {t}" href="{{rel}}{p}"><span class="tag">{tag}</span><h3>{e(h)}</h3><p>{e(d)}</p></a>' for p, tag, h, d, t in calcs)
     def app_cards(group):
         return "".join(
@@ -1247,6 +1283,7 @@ def build_home():
 <h1>Field calculators for the trades</h1>
 <p class="lead">Free, fast tools for HVAC techs, electricians and coating installers. Every number comes from published tables, and every tool has a phone app that works offline.</p></div>
 <section><h2>Free calculators</h2><div class="grid">{calc_cards}</div></section>
+<section><h2>Browse by topic</h2><p class="topics">{topics}</p></section>
 <section id="apps"><h2>Apps for the trades</h2><div class="grid">{app_cards("trades")}</div></section>
 <section><h2>Apps for makers</h2><div class="grid">{app_cards("makers")}</div></section>
 <section><h2>Everyday apps</h2><div class="grid">{app_cards("everyday")}</div>
@@ -1328,11 +1365,11 @@ SEARCH_BOTS = "".join(f"User-agent: {b}\n" for b in ("OAI-SearchBot", "Claude-Se
 # /calculators/soap/ and the like answer with a list instead of 403. Folders with their own hub are left alone.
 HUB_SKIP = {"assets", "img", "embed", "data"}
 HUB_INTRO = {
-    "Coatings": "Epoxy and floor coating calculators: gallons and kits from area, film thickness and solids.",
-    "Pool": "Pool chemistry: chlorine, alkalinity, stabilizer and salt doses for your pool's volume.",
+    "Coatings": "Epoxy floor coating: gallons and kits from area, mils and solids.",
+    "Pool": "Pool chemistry: doses of chlorine, muriatic acid, baking soda, stabilizer and salt, plus the CSI and LSI water balance.",
     "Baking": "Sourdough and bread: baker's percentages for flour, water, starter and salt.",
     "Soap": "Cold process soap: lye (NaOH) and water from your oils and superfat.",
-    "Countdown": "Live countdowns to holidays and dates.",
+    "Countdown": "Live countdowns to holidays and dates: days, hours and minutes left.",
     "Roofing": "Roofing: squares, shingle bundles and pitch multipliers.",
     "Concrete": "Concrete: slab volume in cubic yards and meters, with bags and waste.",
     "Brewing": "Mead and cider: ABV from gravity readings and honey per gallon.",
@@ -1378,7 +1415,8 @@ def build_hubs():
                      "itemListElement": [{"@type": "ListItem", "position": i, "name": h, "url": f"{BASE}/{p}"}
                                          for i, (p, h, _) in enumerate(items, 1)]}
         shell(f"{d.name}/index.html", f"Free {label} Calculators | {CFG['brand']} Tools",
-              f"{intro} {len(items)} free {'tool' if len(items) == 1 else 'tools'}, no sign-up.", body, jsonld=[item_list])
+              fit_desc(f"{intro} Free {'tool' if len(items) == 1 else 'tools'}: {', '.join(h for _, h, _ in items)}. "
+                       "No sign-up, works in your browser."), body, jsonld=[item_list])
 
 
 def main():
