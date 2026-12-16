@@ -55,6 +55,10 @@ SOURCES = {
                        "https://forane.arkema.com/files/live/sites/fluorogases_forane_arkema/files/downloads/literature/general-forane-literature/forane-wall-chart-americas.pdf"),
     "arkema_pt_2025": ("Arkema, Forane® Refrigerants Pressure Temperature Chart (PPC/SDC 05-2025)",
                        "https://forane.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/Forane%20Ref%20PT%20Regular%20Chart%20EN"),
+    "heatcraft_uc": ("Heatcraft, Unit Coolers Installation and Operations Manual H-IM-UC, Evaporator superheat",
+                     "https://www.heatcraftrpd.com/dA/372b2b9e1e/H-IM-UC.pdf"),
+    "honeywell_n40_retrofit": ("Honeywell, Genetron R-404A / R-507 to Solstice N40 (R-448A) Retrofit Guide",
+                               "https://www.rsd.net/fx/pdf/suite/genetron_hfo_blends/Genetron_R404-R507_to_R448_Retrofit_Guide.pdf"),
     "bryant_tsh": ("Bryant 563C/563G split-system air conditioners, wiring diagram 324476-101 Rev. B (2-04), "
                    "Table I: Superheat Charging Table",
                    "https://inspectapedia.com/aircond/Bryant-split-system-ac-wiring.pdf"),

@@ -907,10 +907,23 @@ def sh_page(b, rid):
                      f'The full table by temperature is on the <a href="{REL}{pt_path(rid)}">{rid} PT chart</a>.'),
     ])
     about = "".join(f"<h3>{h}</h3>{text_}" for h, text_ in own["sections"])
+    cold_sh = ""
+    if rid in COLD_ROOM:
+        sat = "the dew point column of the chart" if glide(r) else "the chart"
+        cold_sh = (f"<h3>Typical {rid} superheat for walk-in freezers and coolers</h3>"
+                   f"<p>For TXV unit coolers in walk-in freezers and coolers, Heatcraft's unit cooler manual gives the evaporator superheat by "
+                   f"the design temperature difference (TD) between the box air and the evaporator, not by the refrigerant ({src('heatcraft_uc')}):</p>"
+                   + guides.table(f"Typical {rid} evaporator superheat (TXV unit coolers)", ["Where", "Condition", "Typical superheat"], [
+                       ["Evaporator outlet, at the TXV bulb", "Design TD of 10 °F", "6 to 10 °F"],
+                       ["Evaporator outlet, at the TXV bulb", "Systems running at a higher TD", "12 to 15 °F"],
+                       ["Compressor suction", "Some systems with short line runs", "At least 20 °F, which may override the values above"],
+                   ], f"Measure the suction line temperature where the bulb is clamped and the suction pressure at the same point, convert the "
+                      f"pressure with {sat}, and set superheat once the box is at or near its set point. Typical values, not targets: "
+                      f"the unit's data plate and the manufacturer's instructions win."))
     target = f"""<section class="prose"><h2>What should {rid} superheat and subcooling be?</h2>
 <p>There is no single correct number for a refrigerant. The target belongs to the equipment: a fixed-orifice (piston) system is charged to a
 target superheat from the manufacturer's charging table (<a href="{REL}{TSH}">target superheat calculator</a>), and a TXV or EEV system to the
-target subcooling on the unit's data plate. Always use the manufacturer's numbers for the unit in front of you.</p></section>"""
+target subcooling on the unit's data plate. Always use the manufacturer's numbers for the unit in front of you.</p>{cold_sh}</section>"""
     faq_html, faq_ld = b.faq(own["faq"] + [
         ("Where does the data come from?",
          f"{e(r['source'])}. Between the printed 5 °F points the calculator interpolates along the vapor-pressure curve."),
@@ -1053,6 +1066,14 @@ def cmp_page(b, a, c):
         (f"Can {a} replace {c} in an existing system?",
          f"{note} A changeover follows the refrigerant maker's and the equipment maker's instructions; this page only compares published pressure data."),
     ]
+    dropin_html = ""
+    if (a, c) == ("R-448A", "R-404A"):
+        dropin = (f"No. Honeywell's retrofit guide says R-448A is not a drop-in replacement for R-404A ({src('honeywell_n40_retrofit')}). "
+                  "It has more capacity, so the guide recommends pre-adjusting the expansion valves to avoid flood back at start-up, "
+                  "then setting superheat again once the system runs, and checking with the TXV maker that the installed valve suits R-448A. "
+                  "R-448A also has glide that R-404A practically does not, so superheat is read against the dew point and subcooling against the bubble point.")
+        dropin_html = f"<h3>Is R-448A a drop-in replacement for R-404A?</h3><p>{dropin}</p>"
+        items.append(("Is R-448A a drop-in replacement for R-404A?", plain(dropin)))
     faq_html, faq_ld = b.faq(items)
 
     body = f"""{CSS}
@@ -1068,7 +1089,7 @@ def cmp_page(b, a, c):
 {tables}
 {same_html}</section>
 <section><h2>{a} and {c} side by side</h2>{side}</section>
-<section class="prose"><h2>Can {a} replace {c}?</h2><p>{note}</p>
+<section class="prose"><h2>Can {a} replace {c}?</h2><p>{note}</p>{dropin_html}
 <p>A changeover follows the refrigerant maker's and the equipment maker's instructions. This page only compares the published pressure data.</p></section>
 <section><h2>Calculators and full charts</h2><div class="chips">
 <a href="{REL}{calc_href(a)}">{a} superheat &amp; subcooling</a><a href="{REL}{calc_href(c)}">{c} superheat &amp; subcooling</a>

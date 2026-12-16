@@ -186,6 +186,18 @@ def build_gravity():
         f"Potential alcohol if it ferments dry to 1.000: ({sg:.4f} − 1.000) × 131.25 = {m.abv_standard(sg, 1):.1f} % ABV; Hall's formula gives {m.abv_alternate(sg, 1):.1f} %.",
         f"Back to degrees with the ASBC polynomial: {m.sg_to_degrees(sg):.2f} °P, the same within a few hundredths.",
     ], f"Result: 24 °Bx is about {sg:.3f} SG, enough sugar for roughly {m.abv_standard(sg, 1):.0f}–{m.abv_alternate(sg, 1):.0f} % ABV if the yeast takes it dry.")
+    sg12 = m.degrees_to_sg(12)
+    ex_p = guides.example("12 °Plato to specific gravity", [
+        f"Specific gravity: 1 + 12 ÷ (258.6 − 12 ÷ 258.2 × 227.1) = 1 + 12 ÷ {258.6 - 12 / 258.2 * 227.1:.2f} = {sg12:.4f}.",
+        f"Gravity points: ({sg12:.4f} − 1) × 1000 = {(sg12 - 1) * 1000:.0f}.",
+        f"If it finishes at 1.010: ({sg12:.4f} − 1.010) × 131.25 = {m.abv_standard(sg12, 1.010):.1f} % ABV.",
+    ], f"Result: 12 °P is about {sg12:.3f} SG, a typical lager or pale ale wort.")
+    sg20 = m.degrees_to_sg(20)
+    ex_a = ("<h3>Brix to alcohol</h3>"
+            f"<p>Brix gives the sugar, not the alcohol. Convert the reading to SG first, then use ABV = (OG − FG) × 131.25. "
+            f"A grape must at 20 °Bx is {sg20:.3f} SG; fermented dry to 1.000 that is ({sg20:.3f} − 1.000) × 131.25 = "
+            f"{m.abv_standard(sg20, 1):.1f} % ABV, and Hall's formula gives {m.abv_alternate(sg20, 1):.1f} %. A wine that stops at 0.995 gets a little more: "
+            f"{m.abv_standard(sg20, 0.995):.1f} %. After fermentation a refractometer reads too high, so the final gravity comes from a hydrometer.</p>")
     answer = (f"SG = 1 + °Bx ÷ (258.6 − °Bx ÷ 258.2 × 227.1). 10 °Bx is {m.degrees_to_sg(10):.3f}, 12 °Bx {m.degrees_to_sg(12):.3f}, "
               f"20 °Bx {m.degrees_to_sg(20):.3f} and 24 °Bx {m.degrees_to_sg(24):.3f}. Going back, 1.050 is {m.sg_to_degrees(1.05):.1f} °P and "
               f"1.100 is {m.sg_to_degrees(1.1):.1f} °P. Brix and Plato are the same within a tenth of a degree at brewing gravities.")
@@ -197,7 +209,7 @@ def build_gravity():
         "Free Brix to SG, Plato to SG and Brix to potential alcohol converter with a chart from 0 to 40 °Bx, checked against the NBS sucrose table.",
         "Brewing", "Free brewing chart", "Brix, Plato and SG chart",
         "Convert degrees Brix or Plato to specific gravity and back, with gravity points and the alcohol a must can reach if it ferments dry.",
-        answer, [t1, t2, t3, ex], [
+        answer, [t1, t2, t3, ex, ex_p, ex_a], [
             ("How do I convert Brix to specific gravity?",
              f"SG = 1 + °Bx ÷ (258.6 − °Bx ÷ 258.2 × 227.1). 12 °Bx is {m.degrees_to_sg(12):.4f}. For the other direction homebrewers use the ASBC "
              f"polynomial: °P = −616.868 + 1111.14 SG − 630.272 SG² + 135.997 SG³, so 1.050 is {m.sg_to_degrees(1.05):.2f} °P."),
@@ -210,6 +222,9 @@ def build_gravity():
             ("Can I use a refractometer reading with this chart?",
              "Before fermentation, yes, after dividing the Brix reading by your wort correction factor (often about 1.04). Once there is alcohol a "
              "refractometer reads too high, and the reading needs a separate correction (Sean Terrill's formula, used in the Ferment app), not this chart."),
+            ("How do I convert Brix to alcohol?",
+             f"Convert Brix to SG, then ABV = (OG − FG) × 131.25. 20 °Bx is {m.degrees_to_sg(20):.3f}; fermented dry to 1.000 that is about "
+             f"{m.abv_standard(m.degrees_to_sg(20), 1):.1f} % ABV. 24 °Bx gives about {m.abv_standard(m.degrees_to_sg(24), 1):.1f} %."),
             ("How much alcohol will my must make?",
              f"The potential ABV column assumes every bit of sugar ferments down to 1.000. 20 °Bx gives about {m.abv_standard(m.degrees_to_sg(20), 1):.1f} %. "
              "Yeast stops early at high gravities, so above about 30 °Bx the number is a ceiling, not a forecast. Measure the final gravity and use the "

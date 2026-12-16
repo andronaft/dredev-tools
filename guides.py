@@ -368,7 +368,14 @@ def awg_guide():
            "<li>kcmil sizes are thousands of circular mils: 250 kcmil = 250,000 cmil = 126.7 mm².</li></ul>"
            f"<p>Going the other way, divide mm² by 0.000506707 to get circular mils. 2.5 mm² is {2.5 / MM2_PER_CMIL:,.0f} cmil, "
            f"between 14 AWG (4,110) and 12 AWG (6,530). The closest is {awg(near25)}, but the size that is not smaller is {awg(up25)}.</p>"
-           "<p>Smaller gauge numbers are thicker wire, and every 3 gauge numbers the area roughly doubles: 11 AWG has about twice the copper of 14 AWG.</p>")
+           "<p>Smaller gauge numbers are thicker wire, and every 3 gauge numbers the area roughly doubles: 11 AWG has about twice the copper of 14 AWG.</p>"
+           "<h3>Conductor cross-sectional area</h3>"
+           "<p>The mm² size of a cable is its conductor area, the copper or aluminium cut straight across, not including the insulation. "
+           "For a solid round conductor of diameter d the area is π × d² ÷ 4. "
+           f"12 AWG solid is {awg_diameter_mm('12'):.3f} mm across, so π × {awg_diameter_mm('12'):.3f}² ÷ 4 = <strong>{mm2_of('12'):.2f} mm²</strong>. "
+           "Circular mils skip the π ÷ 4: the area in cmil is simply the diameter in mils squared, "
+           f"so the same wire, {awg_diameter_mm('12') / 0.0254:.1f} mil across, is {awg_diameter_mm('12') / 0.0254:.1f}² ≈ 6,530 cmil. "
+           "A stranded conductor of the same size has the same metal area but is a little thicker, because of the gaps between strands.</p>")
     ans = answer(f"18 AWG = {eighteen:.2f} mm², 14 AWG = 2.08 mm², 12 AWG = 3.31 mm², 10 AWG = 5.26 mm², 8 AWG = 8.37 mm², "
                  f"6 AWG = 13.3 mm² and 2 AWG = {two:.1f} mm². 1 circular mil = 0.000507 mm². "
                  "When you swap metric cable for AWG wire, pick the size that is not smaller.")
