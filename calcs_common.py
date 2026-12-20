@@ -25,6 +25,12 @@ MORE_APPS = {
     "levain": ("Levain: Sourdough Starter", "levain", "sourdough-app"),
     "tanklog": ("TankLog: Aquarium Log & Dosing", "tanklog", "tanklog-app"),
 }
+# MORE_APPS that are public: Google Play package and App Store page. Ferment on the App Store since 2026-12-18; Ferment
+# and ShiftWise got Google Play production access on 2026-12-20 (keep in step with my_space tools/sync_apps.py STORES).
+MORE_STORES = {
+    "ferment": {"play": "com.andrii.ferment", "appstore": "https://apps.apple.com/app/id6845753742"},
+    "shiftwise": {"play": "com.andrii.shiftcal"},
+}
 _icons = {}
 
 
@@ -54,14 +60,28 @@ def app_promo(key, source, pitch):
         _icons[key] = B.image([f"{repo}/fastlane/metadata/android/en-US/images/icon.png"], f"{key}-icon.jpg", 192)
     icon = f'<img class="icon" src="{{rel}}{_icons[key]}" alt="" width="72" height="72">' if _icons[key] else ""
     url = f'{B.CFG["developer_site"]}/apps/{slug}/'
-    # These apps are in a closed test on Google Play (the public store page is a 404) and not on the App Store yet.
     return f"""<section class="promo">{icon}<div>
 <div class="eyebrow">The whole hobby, on your phone</div>
 <h3>{e(name)}</h3>
 <p>{e(pitch)} <a href="{url}">See what's inside</a>.</p>
 {B.free_line(key)}
-<div class="btns"><span class="btn off">Coming to Google Play</span></div>
+{more_store_buttons(key, source)}
 </div></section>"""
+
+
+def more_store_buttons(key, source):
+    """Store links of a MORE_APPS app that is public (MORE_STORES). The others are in a closed test on Google Play,
+    whose public store page is a 404, so they get a plain "Coming to Google Play" with no link."""
+    s = MORE_STORES.get(key, {})
+    btns = []
+    if s.get("appstore"):
+        btns.append(f'<a class="btn" href="{s["appstore"]}">Download on the App Store</a>')
+    if s.get("play"):
+        ref = f"utm_source%3Ddredev-tools%26utm_campaign%3D{source}"
+        btns.append(f'<a class="btn" href="https://play.google.com/store/apps/details?id={s["play"]}&referrer={ref}">Get it on Google Play</a>')
+    else:
+        btns.append('<span class="btn off">Coming to Google Play</span>')
+    return f'<div class="btns">{"".join(btns)}</div>'
 
 
 def related(title, links):

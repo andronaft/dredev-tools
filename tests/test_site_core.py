@@ -53,12 +53,27 @@ class StoreButtons(unittest.TestCase):
         self.assertNotIn("forms.gle", html)
 
     def test_apps_in_closed_test_have_no_store_link(self):
-        # Fastwise, Water Buddy and SlabCalc are not on Google Play production yet: no store link for them.
-        for key in ("fastwise", "water-buddy", "slabcalc"):
+        # Fastwise is not marked live on Google Play in config.json: no store link for it. (Water Buddy and SlabCalc
+        # got Google Play production on 2026-12-20, see test_play_production_2026_12_20.)
+        for key in ("fastwise",):
             self.assertFalse(build.CFG["apps"][key]["google_play_live"], key)
             html = build.store_buttons(key, "t")
             self.assertNotIn("play.google.com/store", html, key)
             self.assertIn("Coming to Google Play", html, key)
+
+    def test_play_production_2026_12_20(self):
+        # Water Buddy and SlabCalc, and the hobby blocks of Ferment and ShiftWise, link to Google Play.
+        for key in ("water-buddy", "slabcalc"):
+            html = build.store_buttons(key, "t")
+            self.assertIn(f'details?id={build.CFG["apps"][key]["package"]}', html, key)
+            self.assertNotIn("Coming to Google Play", html, key)
+        import calcs_common
+        for key, pkg in (("ferment", "com.andrii.ferment"), ("shiftwise", "com.andrii.shiftcal")):
+            html = calcs_common.more_store_buttons(key, "t")
+            self.assertIn(f"details?id={pkg}&", html, key)
+            self.assertNotIn("Coming to Google Play", html, key)
+        self.assertIn("apps.apple.com/app/id6845753742", calcs_common.more_store_buttons("ferment", "t"))
+        self.assertIn("Coming to Google Play", calcs_common.more_store_buttons("growlab", "t"))
 
     def test_google_play_live_switches_to_the_store_link(self):
         build.CFG["apps"]["hvac-charge"]["google_play_live"] = True
