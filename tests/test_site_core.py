@@ -71,12 +71,14 @@ class StoreButtons(unittest.TestCase):
         self.assertIn("apps.apple.com/app/id6830185492", html)
         self.assertNotIn("play.google.com/store", html)
         import calcs_common
-        for key, pkg in (("ferment", "com.andrii.ferment"), ("shiftwise", "com.andrii.shiftcal")):
+        for key, pkg in (("ferment", "com.andrii.ferment"), ("shiftwise", "com.andrii.shiftcal"),
+                         ("growlab", "com.andrii.growlab"), ("levain", "com.andrii.sourdough"),
+                         ("tanklog", "com.andrii.tanklog")):
             html = calcs_common.more_store_buttons(key, "t")
             self.assertIn(f"details?id={pkg}&", html, key)
             self.assertNotIn("Coming to Google Play", html, key)
         self.assertIn("apps.apple.com/app/id6845753742", calcs_common.more_store_buttons("ferment", "t"))
-        self.assertIn("Coming to Google Play", calcs_common.more_store_buttons("growlab", "t"))
+        self.assertIn("Coming to Google Play", calcs_common.more_store_buttons("wickcalc", "t"))
 
     def test_google_play_live_switches_to_the_store_link(self):
         build.CFG["apps"]["hvac-charge"]["google_play_live"] = True

@@ -26,10 +26,14 @@ MORE_APPS = {
     "tanklog": ("TankLog: Aquarium Log & Dosing", "tanklog", "tanklog-app"),
 }
 # MORE_APPS that are public: Google Play package and App Store page. Ferment on the App Store since 2026-12-18; Ferment
-# and ShiftWise got Google Play production access on 2026-12-20 (keep in step with my_space tools/sync_apps.py STORES).
+# and ShiftWise got Google Play production access on 2026-12-20, GrowLab, Levain and TankLog on 2026-12-21 (keep in
+# step with my_space tools/sync_apps.py STORES).
 MORE_STORES = {
     "ferment": {"play": "com.andrii.ferment", "appstore": "https://apps.apple.com/app/id6845753742"},
     "shiftwise": {"play": "com.andrii.shiftcal"},
+    "growlab": {"play": "com.andrii.growlab"},
+    "levain": {"play": "com.andrii.sourdough"},
+    "tanklog": {"play": "com.andrii.tanklog"},
 }
 _icons = {}
 
