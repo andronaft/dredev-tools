@@ -70,7 +70,7 @@
       "package": "com.andronaft.waterbuddy",
       "repo_dir": "water-buddy-app",
       "app_store_url": "https://apps.apple.com/app/id6830185492",
-      "google_play_live": true,
+      "google_play_live": false,
       "beta_group_url": "",
       "status": "testing"
     },
