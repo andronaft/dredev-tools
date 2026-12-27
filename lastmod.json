@@ -172,48 +172,68 @@
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/hvac/": {
-  "hash": "13503640b9e7f5ee",
-  "date": "2026-12-01"
+  "hash": "bbfdf6704b624c46",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/bubble-point-vs-dew-point.html": {
   "hash": "b8c975d25811f32c",
   "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/": {
-  "hash": "ad785583752b9a70",
-  "date": "2026-12-08"
+  "hash": "ef6eb71df4b3077d",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-32-vs-r-410a.html": {
-  "hash": "a48ecc290cc05f1f",
-  "date": "2026-12-16"
+  "hash": "8b7c015930cd305c",
+  "date": "2026-12-27"
+ },
+ "https://zhukovskyi.space/calculators/hvac/compare/r-404a-vs-r-507a.html": {
+  "hash": "157a607025d0e181",
+  "date": "2026-12-27"
+ },
+ "https://zhukovskyi.space/calculators/hvac/compare/r-407a-vs-r-404a.html": {
+  "hash": "4f5532025d2c64c9",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-407c-vs-r-22.html": {
-  "hash": "120d532e2793968d",
-  "date": "2026-12-16"
+  "hash": "651f805cff239793",
+  "date": "2026-12-27"
+ },
+ "https://zhukovskyi.space/calculators/hvac/compare/r-409a-vs-r-12.html": {
+  "hash": "a04bd3b339ac9852",
+  "date": "2026-12-27"
+ },
+ "https://zhukovskyi.space/calculators/hvac/compare/r-427a-vs-r-22.html": {
+  "hash": "c2241105cf6e7ac9",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-448a-vs-r-404a.html": {
-  "hash": "8cc36e411bcd940b",
-  "date": "2026-12-16"
+  "hash": "1b4d360db3412719",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-448a-vs-r-449a.html": {
-  "hash": "8be1e04c13b1d1dd",
-  "date": "2026-12-16"
+  "hash": "8220d792dff6c7b2",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-449a-vs-r-404a.html": {
-  "hash": "79b49f18193838cc",
-  "date": "2026-12-16"
+  "hash": "1f2c774bd14913f9",
+  "date": "2026-12-27"
+ },
+ "https://zhukovskyi.space/calculators/hvac/compare/r-452a-vs-r-404a.html": {
+  "hash": "6afc1414b2c3fb88",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-454b-vs-r-32.html": {
-  "hash": "ed0e3c1bd782b759",
-  "date": "2026-12-16"
+  "hash": "d2782d4a7482a531",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-454b-vs-r-410a.html": {
-  "hash": "3cfc218574897f24",
-  "date": "2026-12-16"
+  "hash": "a11dd03c9e358f5e",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/compare/r-513a-vs-r-134a.html": {
-  "hash": "09af3062dd2a4170",
-  "date": "2026-12-16"
+  "hash": "4f37b00ee43b80bd",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/how-to-charge-r-454b-by-subcooling.html": {
   "hash": "ab80e141dbe95859",
@@ -224,8 +244,8 @@
   "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-12.html": {
-  "hash": "4f8deaf9c0c8ea65",
-  "date": "2026-12-01"
+  "hash": "0b5a5cd586169502",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-1234yf.html": {
   "hash": "d42f46bcc55fb9fb",
@@ -236,8 +256,8 @@
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-22.html": {
-  "hash": "cacb2db08491a283",
-  "date": "2026-12-01"
+  "hash": "0088e350b494a9ba",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-290.html": {
   "hash": "7c5ce29fae13f8a9",
@@ -248,12 +268,12 @@
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-404a.html": {
-  "hash": "3ce1f7f164db5f8f",
-  "date": "2026-12-16"
+  "hash": "9ff6f562aeb0c51b",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-407a.html": {
-  "hash": "9e4072cb11d4cf06",
-  "date": "2026-12-16"
+  "hash": "46f4b3ce1c4e8578",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-407c.html": {
   "hash": "007b7a867141a05d",
@@ -264,16 +284,16 @@
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-409a.html": {
-  "hash": "adffbf062978fd8b",
-  "date": "2026-12-08"
+  "hash": "8f1f127c0a08795e",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-410a.html": {
   "hash": "123ff3f92a2ffdec",
   "date": "2026-12-01"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-427a.html": {
-  "hash": "3f00bab503b54e1a",
-  "date": "2026-12-08"
+  "hash": "511ac1f35bb86699",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-448a.html": {
   "hash": "9ca042fc0a8bd088",
@@ -284,16 +304,16 @@
   "date": "2026-12-16"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-452a.html": {
-  "hash": "22acebee29ac346b",
-  "date": "2026-12-16"
+  "hash": "ba50bcccfdb1a4ad",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-454b.html": {
   "hash": "048a559b96231626",
   "date": "2026-12-08"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-507a.html": {
-  "hash": "3adc6100a32bdcc3",
-  "date": "2026-12-16"
+  "hash": "1272d7ea16658864",
+  "date": "2026-12-27"
  },
  "https://zhukovskyi.space/calculators/hvac/pt-chart/r-513a.html": {
   "hash": "9b854227d303ba2b",

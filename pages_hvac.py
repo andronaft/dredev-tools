@@ -34,7 +34,8 @@ CHARGE_454B = "hvac/how-to-charge-r-454b-by-subcooling.html"
 
 PURE = {"R-32", "R-22", "R-134a", "R-1234yf", "R-290", "R-600a", "R-744", "R-717", "R-12"}
 PAIRS = [("R-454B", "R-410A"), ("R-32", "R-410A"), ("R-454B", "R-32"), ("R-407C", "R-22"), ("R-448A", "R-404A"),
-         ("R-449A", "R-404A"), ("R-448A", "R-449A"), ("R-513A", "R-134a")]
+         ("R-449A", "R-404A"), ("R-448A", "R-449A"), ("R-513A", "R-134a"),
+         ("R-407A", "R-404A"), ("R-452A", "R-404A"), ("R-404A", "R-507A"), ("R-427A", "R-22"), ("R-409A", "R-12")]
 
 # Example operating points for the worked examples: (evaporator saturation °F, condenser saturation °F, label).
 # They are examples to show the arithmetic, not targets.
@@ -978,6 +979,21 @@ PAIR_NOTES = {
         "blends: charge the one named on the equipment's data plate or retrofit label, and do not top off one with the other."),
     ("R-513A", "R-134a"): (
         f"Arkema lists R-513A as a replacement for R-134a, except in automotive AC, typically with POE oil ({src('arkema_digest')})."),
+    ("R-407A", "R-404A"): (
+        f"Arkema lists R-407A as a replacement for R-404A and R-507A, with POE oil ({src('arkema_407a')}). R-407A has glide that R-404A practically "
+        "does not, so after a changeover superheat is read against the dew point and subcooling against the bubble point."),
+    ("R-452A", "R-404A"): (
+        f"Arkema lists R-452A as a replacement for R-404A and R-507A, typically with POE oil ({src('arkema_digest')}). R-452A has glide that R-404A "
+        "practically does not, so superheat is read against the dew point and subcooling against the bubble point."),
+    ("R-404A", "R-507A"): (
+        "The two run at nearly the same pressures, but they are different blends with charts of their own. Charge the one named on the "
+        "equipment's data plate or retrofit label, and do not top off one with the other."),
+    ("R-427A", "R-22"): (
+        f"Arkema lists R-427A as a retrofit refrigerant for R-22. Mineral oil, alkylbenzene or POE can be used with it, and the maker recommends POE "
+        f"({src('arkema_digest')})."),
+    ("R-409A", "R-12"): (
+        f"National Refrigerants lists R-409A as a replacement for R-12 and R-500; mineral oil, alkylbenzene or POE can be used with it "
+        f"({src('nri_r409a')})."),
 }
 
 
@@ -1125,7 +1141,7 @@ def cmp_index(b):
 <p class="note">{HVAC_NOTE}</p>
 """
     b.shell(CMP_INDEX, "Refrigerant Comparisons: R-454B vs R-410A, R-32 vs R-410A and more",
-            "Side-by-side refrigerant comparisons from published PT charts: R-454B vs R-410A, R-32 vs R-410A, R-407C vs R-22, R-448A and R-449A vs R-404A, R-513A vs R-134a.",
+            "Side-by-side refrigerant comparisons from published PT charts: R-454B vs R-410A, R-32 vs R-410A, R-407C vs R-22, R-448A and R-449A vs R-404A, R-427A vs R-22.",
             body, "t-hvac", None)
 
 

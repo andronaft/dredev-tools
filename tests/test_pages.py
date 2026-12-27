@@ -982,7 +982,7 @@ class Site(unittest.TestCase):
 
     def test_new_pages_exist_and_are_in_the_sitemap(self):
         sitemap = (SITE / "sitemap.xml").read_text()
-        self.assertEqual(len(self.NEW), 30)
+        self.assertEqual(len(self.NEW), 35)
         for path in self.NEW + [ph.pt_path(rid) for rid in build.PT]:
             self.assertTrue((SITE / path).exists(), path)
             self.assertIn(f"<loc>{build.BASE}/{path}</loc>".replace("/index.html<", "/<"), sitemap)
