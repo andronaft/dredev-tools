@@ -96,6 +96,12 @@ class StoreButtons(unittest.TestCase):
         self.assertIn("Coming to Google Play", html)  # on the App Store, not on Google Play yet
         self.assertNotIn("Become a tester", html)
 
+    def test_compare_line_links_to_existing_kinds(self):
+        self.assertEqual(set(build.APP_COMPARE), set(build.COMPARE_KIND))
+        html = (SITE / "hvac/superheat-subcooling-calculator.html").read_text()
+        self.assertIn('/apps/compare/superheat-calculator-apps-iphone/">superheat calculator apps for iPhone</a>', html)
+        self.assertEqual(build.compare_line("slabcalc"), "")
+
     def test_live_app_on_the_site(self):
         # Electrician Calc is on the App Store in config.json today: its calculator pages must link there.
         html = (SITE / "electrical/voltage-drop-calculator.html").read_text()
@@ -234,12 +240,13 @@ class BuiltSite(unittest.TestCase):
         with_banner = {name for name, text in self.html.items() if 'name="apple-itunes-app"' in text}
         for name in with_banner:  # the banner's app is the App Store app the page promotes
             app_id = re.search(r'app-id=(\d+)', self.html[name]).group(1)
-            app = {"6830185126": "electrician-calc", "6834753626": "poolpro"}[app_id]
+            app = {"6830185126": "electrician-calc", "6834753626": "poolpro", "6839606272": "hvac-charge",
+                   "6842673420": "lye-calc", "6834753255": "roofcalc"}[app_id]
             self.assertIn(f"<!-- app:{app} -->", self.html[name])
         self.assertIn("pool/csi-calculator.html", with_banner)
         self.assertIn("pool/muriatic-acid-calculator.html", with_banner)
         self.assertIn("electrical/voltage-drop-calculator.html", with_banner)
-        self.assertNotIn("hvac/superheat-subcooling-calculator.html", with_banner)
+        self.assertIn("hvac/superheat-subcooling-calculator.html", with_banner)
         self.assertNotIn("index.html", with_banner)
 
     def test_no_app_pages_and_old_addresses_forward(self):

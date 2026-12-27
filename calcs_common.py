@@ -70,6 +70,7 @@ def app_promo(key, source, pitch):
 <p>{e(pitch)} <a href="{url}">See what's inside</a>.</p>
 {B.free_line(key)}
 {more_store_buttons(key, source)}
+{B.compare_line(key)}
 </div></section>"""
 
 

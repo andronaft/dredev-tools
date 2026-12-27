@@ -19,7 +19,7 @@
       "short": "HVAC Charge",
       "package": "com.andrii.hvaccharge",
       "repo_dir": "hvac-charge-app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6839606272",
       "google_play_live": true,
       "beta_group_url": "",
       "status": "testing"
@@ -79,7 +79,7 @@
       "short": "Fastwise",
       "package": "com.andrii.fastwise",
       "repo_dir": "fasting_tracker_app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6844768019",
       "google_play_live": false,
       "beta_group_url": "",
       "status": "soon"
@@ -99,7 +99,7 @@
       "short": "SoftWash Pro",
       "package": "com.andrii.softwash",
       "repo_dir": "softwash-calc-app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6842673040",
       "google_play_live": true,
       "beta_group_url": "",
       "status": "testing"
@@ -109,7 +109,7 @@
       "short": "RoofCalc",
       "package": "com.andrii.roofcalc",
       "repo_dir": "roofcalc-app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6834753255",
       "google_play_live": true,
       "beta_group_url": "",
       "status": "testing"
@@ -129,7 +129,7 @@
       "short": "PaintBid",
       "package": "com.andrii.paintbid",
       "repo_dir": "paintbid-app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6834753373",
       "google_play_live": true,
       "beta_group_url": "",
       "status": "soon"
@@ -139,7 +139,7 @@
       "short": "SiteLog",
       "package": "com.andrii.sitelog",
       "repo_dir": "sitelog-app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6839606634",
       "google_play_live": true,
       "beta_group_url": "",
       "status": "testing"
@@ -149,7 +149,7 @@
       "short": "Lye Calc",
       "package": "com.andrii.soapcalc",
       "repo_dir": "soapcalc-app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6842673420",
       "google_play_live": true,
       "beta_group_url": "",
       "status": "testing"
@@ -159,7 +159,7 @@
       "short": "Leben in DE",
       "package": "com.andrii.lidtest",
       "repo_dir": "lid-test-ua-app",
-      "app_store_url": "",
+      "app_store_url": "https://apps.apple.com/app/id6839606792",
       "google_play_live": true,
       "beta_group_url": "",
       "status": "soon",

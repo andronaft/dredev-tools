@@ -2,13 +2,13 @@
 
 > Phone apps for HVAC techs, electricians, floor coating installers, roofers, concrete crews, pool techs, soft washers and makers, many with a free browser calculator that uses the same formulas. Numbers come from published tables (refrigerant PT data, NEC 310.16, IEC 60364). Every app works offline, has no account and no ads, and keeps data on the phone.
 
-HVAC Charge, Electrician Calc, CoatCalc, Days Until, Focus Sprint, PoolPro, SoftWash Pro, RoofCalc, SlabCalc, PaintBid, SiteLog, Lye Calc and Leben in DE are on Google Play. Electrician Calc, Focus Sprint, Water Buddy and PoolPro are also on the App Store. The other Android apps are in closed testing on Google Play and anyone can join for free: https://zhukovskyi.space/testers/ . Last updated: 2026-12-27. Made by Andrii Zhukovskyi (https://zhukovskyi.space/). Support: mobile.support@zhukovskyi.space.
+HVAC Charge, Electrician Calc, CoatCalc, Days Until, Focus Sprint, PoolPro, SoftWash Pro, RoofCalc, SlabCalc, PaintBid, SiteLog, Lye Calc and Leben in DE are on Google Play. HVAC Charge, Electrician Calc, Focus Sprint, Water Buddy, Fastwise, PoolPro, SoftWash Pro, RoofCalc, PaintBid, SiteLog, Lye Calc and Leben in DE are also on the App Store. The other Android apps are in closed testing on Google Play and anyone can join for free: https://zhukovskyi.space/testers/ . Last updated: 2026-12-27. Made by Andrii Zhukovskyi (https://zhukovskyi.space/). Support: mobile.support@zhukovskyi.space.
 
 ## Apps you can install now
 
 ### HVAC Charge: Superheat & PT
 
-Superheat, subcooling and PT charts for R-454B, R-32, R-410A and more. Offline, no account. Available on Google Play. Page: https://zhukovskyi.space/apps/hvac-charge/
+Superheat, subcooling and PT charts for R-454B, R-32, R-410A and more. Offline, no account. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/hvac-charge/
 
 Built for service techs on the roof, not in the office. Enter gauge pressure and line temperature; saturation, superheat and subcooling update as you type, from published manufacturer PT charts.
 
@@ -87,7 +87,7 @@ Free in the browser, same formulas: [Pool chemical calculator](https://zhukovsky
 
 ### SoftWash Pro: Mix & Quote
 
-Soft wash calculator: SH mix ratios, downstream strength, chemical cost and PDF quotes. Available on Google Play. Page: https://zhukovskyi.space/apps/softwash/
+Soft wash calculator: SH mix ratios, downstream strength, chemical cost and PDF quotes. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/softwash/
 
 For soft wash and pressure washing businesses. Mix sodium hypochlorite right, know the real strength that hits the wall, and send a clean PDF quote before you leave the driveway.
 
@@ -105,7 +105,7 @@ Pro:
 
 ### RoofCalc: Roofing Calculator
 
-Roofing calculator: squares from the footprint and pitch, every material and PDF quotes. Available on Google Play. Page: https://zhukovskyi.space/apps/roofcalc/
+Roofing calculator: squares from the footprint and pitch, every material and PDF quotes. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/roofcalc/
 
 For roofers who bid jobs every week. Measure from the ground, get the squares and every material, and send a PDF quote before you leave the driveway. No ads, works offline.
 
@@ -142,7 +142,7 @@ Pro:
 
 ### PaintBid: Painting Estimator
 
-Painting estimator: rooms, gallons, labor hours and PDF quotes. Works offline. Available on Google Play. Page: https://zhukovskyi.space/apps/paintbid/
+Painting estimator: rooms, gallons, labor hours and PDF quotes. Works offline. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/paintbid/
 
 For painting contractors. Walk the house, tap in the rooms, and send a clean PDF quote before you leave the driveway. No login, no loading screens.
 
@@ -160,7 +160,7 @@ Pro:
 
 ### SiteLog: Daily Report & Snags
 
-Daily site reports and punch lists with photos. A PDF in one tap. Works offline. Available on Google Play. Page: https://zhukovskyi.space/apps/sitelog/
+Daily site reports and punch lists with photos. A PDF in one tap. Works offline. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/sitelog/
 
 The fast, offline site diary for contractors who run their own jobs. Write the daily report in two minutes, walk the site with a punch list, and send a clean PDF before you leave.
 
@@ -178,7 +178,7 @@ Pro:
 
 ### Lye Calc: Soap Recipes
 
-Lye calculator for soap making: NaOH, KOH, superfat, water, soap qualities and batch cost. Available on Google Play. Page: https://zhukovskyi.space/apps/lye-calc/
+Lye calculator for soap making: NaOH, KOH, superfat, water, soap qualities and batch cost. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/lye-calc/
 
 A soap making calculator that gets the lye right and never loses your recipes. Add oils by weight or percent, set superfat and water, and see exactly what to weigh.
 
@@ -259,9 +259,26 @@ Pro:
 - Custom cup sizes
 - Every Buddy outfit, unlocked
 
+### Fastwise: Fasting Tracker
+
+Intermittent fasting made simple: a plan that fits you, a live timer and help when hunger hits. Available on the App Store. Page: https://zhukovskyi.space/apps/fastwise/
+
+Intermittent fasting is about when you eat, not what you eat. Fastwise shows how long you've fasted, what your body is likely doing right now, and helps you through the hard moments.
+
+Free:
+- A short quiz picks your plan: 14:10, 16:8 and more
+- One-tap timer with fasting phases
+- "I'm hungry" tips and a what-can-I-drink guide
+- Streaks, weekly chart and weight log
+- Home screen widget (Android)
+
+Pro:
+- See which fast length makes you feel best
+- Deeper progress and history
+
 ### Leben in Deutschland: тест UA
 
-Офіційні питання BAMF для тесту Leben in Deutschland з перекладом і поясненнями українською. Без реклами. Available on Google Play. Page: https://zhukovskyi.space/apps/lid-test/uk/
+Офіційні питання BAMF для тесту Leben in Deutschland з перекладом і поясненнями українською. Без реклами. Available on Google Play and the App Store. Page: https://zhukovskyi.space/apps/lid-test/uk/
 
 На тесті питання лише німецькою. У застосунку ви бачите оригінальне німецьке питання, переклад українською, а після відповіді — чому правильна саме ця відповідь. Так ви не зазубрюєте, а розумієте.
 
@@ -319,7 +336,7 @@ Pressure-temperature tables with bubble and dew columns: [R-410A](https://zhukov
 
 ## Coming soon
 
-- [Fastwise: Fasting Tracker](https://zhukovskyi.space/apps/fastwise/): Intermittent fasting made simple: a plan that fits you, a live timer and help when hunger hits.
+
 
 ## Optional
 

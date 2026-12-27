@@ -816,6 +816,31 @@ def free_line(key):
     return f'<p class="freeline"><b>Free here:</b> {e(web)}. <b>In the app:</b> {e(app)}.</p>'
 
 
+# Comparison pages on the developer site, linked from the app block of the calculators for the same job.
+APP_COMPARE = {
+    "hvac-charge": [("superheat-calculator-apps-iphone", "iPhone"), ("superheat-subcooling-apps-android", "Android")],
+    "electrician-calc": [("electrician-calculator-apps-iphone", "iPhone")],
+    "poolpro": [("pool-calculator-apps-iphone", "iPhone")],
+    "roofcalc": [("roofing-estimate-apps-iphone", "iPhone"), ("roofing-estimate-apps-android", "Android")],
+    "lye-calc": [("soap-calculator-apps-iphone", "iPhone")],
+    "coatcalc": [("epoxy-floor-estimate-apps-android", "Android")],
+    "days-until": [("countdown-widget-apps-android", "Android")],
+    "ferment": [("fermentation-tracker-apps-iphone", "iPhone")],
+    "shiftwise": [("shift-work-calendar-apps-android", "Android")],
+}
+COMPARE_KIND = {"hvac-charge": "superheat calculator apps", "electrician-calc": "electrician calculator apps",
+                "poolpro": "pool calculator apps", "roofcalc": "roofing estimate apps", "lye-calc": "soap calculator apps",
+                "coatcalc": "epoxy floor estimate apps", "days-until": "countdown widget apps",
+                "ferment": "fermentation tracker apps", "shiftwise": "shift work calendar apps"}
+
+
+def compare_line(key):
+    """'Compare superheat calculator apps for iPhone or for Android.' for an app that has a comparison page."""
+    links = [f'<a href="{SITE}/apps/compare/{slug}/">{COMPARE_KIND[key] + " " if i == 0 else ""}for {phone}</a>'
+             for i, (slug, phone) in enumerate(APP_COMPARE.get(key, []))]
+    return f'<p class="freeline">Compare {" or ".join(links)}.</p>' if links else ""
+
+
 def promo(key, source, pitch):
     a, c = APPS[key], CFG["apps"][key]
     icon = f'<img class="icon" src="{{rel}}{a["icon"]}" alt="" width="72" height="72">' if a["icon"] else ""
@@ -825,6 +850,7 @@ def promo(key, source, pitch):
 <p>{e(pitch)} <a href="{app_href(key)}">See what's inside</a>.</p>
 {free_line(key)}
 {store_buttons(key, source)}
+{compare_line(key)}
 </div></section>"""
 
 
